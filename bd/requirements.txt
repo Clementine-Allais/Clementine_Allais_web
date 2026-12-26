@@ -1,0 +1,11 @@
+# Dépendances relevées dans le code. Versions historiques non documentées.
+pandas
+pyarrow
+numpy
+scipy
+matplotlib
+seaborn
+statsmodels
+scikit-learn
+patsy
+jupyterlab

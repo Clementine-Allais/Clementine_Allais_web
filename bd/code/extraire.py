@@ -45,6 +45,7 @@ def extraire(archive):
         out['date']=d['vente_date_iso'].astype(str).str[:10]
         for col,choix in [('lot_id',['lot_id','id']),('numero',['numero_affiche','lot_numero','numero'])]:
             out[col]=d[next(x for x in choix if x in d)].astype('string').str.replace(r'\.0$','',regex=True)
+        out['numero']=out['numero'].replace('',pd.NA)
         for col in ['estimation_basse','estimation_haute','prix_adjudication']:
             out[col]=pd.to_numeric(d[col],errors='coerce')
         out['frais_inclus']=d['frais_inclus'].astype('boolean').astype('Int64')

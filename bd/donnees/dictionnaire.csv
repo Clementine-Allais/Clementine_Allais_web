@@ -4,7 +4,7 @@ maison,texte,Nom harmonisé de la maison de ventes,Sept maisons
 vente_id,texte,Identifiant de la vacation chez cette maison,Associer à maison
 date,date,Date de vente au format AAAA-MM-JJ,Année 2026 incomplète
 lot_id,texte,Identifiant du lot dans le catalogue,La clé composite est maison + vente_id + lot_id
-numero,texte,Numéro de catalogue éventuellement suffixé,Six valeurs manquantes et doublons possibles
+numero,texte,Numéro de catalogue éventuellement suffixé,73 valeurs manquantes et doublons possibles
 estimation_basse,nombre,Borne basse avant vente en euros courants,Non nettoyée des conventions artificielles de type 0 ou 1
 estimation_haute,nombre,Borne haute avant vente en euros courants,Une borne isolée ne représente pas un prix payé
 prix_adjudication,nombre,Montant enregistré en euros courants,Ni déflaté ni harmonisé hors frais. Un blanc ne prouve pas un invendu

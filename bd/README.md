@@ -62,6 +62,6 @@ Les scripts historiques de collecte, de normalisation, de rapprochement avec Bé
 
 ## Citation et diffusion
 
-Citer les auteurs, décembre 2026 et l’identifiant du commit consulté. La version web de l’article utilise des liens pour l’affiche de Hugo Pratt et les trois planches de Rosiński. Le fac-similé de Töpffer reproduit en accueil est celui de la [BnF](https://gallica.bnf.fr/ark:/12148/btv1b8529023n/f20.item), domaine public. Les crédits des autres illustrations figurent dans l’article. Les polices DM Sans et Lora sont accompagnées de leurs licences OFL. Aucune licence générale n’est attribuée aux autres fichiers.
+Citer les auteurs, décembre 2026 et l’identifiant du commit consulté. L’article reproduit l’affiche de Hugo Pratt et trois planches de Grzegorz Rosiński avec leurs crédits et des liens vers leurs sources. Le fac-similé de Töpffer reproduit en accueil est celui de la [BnF](https://gallica.bnf.fr/ark:/12148/btv1b8529023n/f20.item), domaine public. Les crédits des autres illustrations figurent dans l’article. Les polices DM Sans et Lora sont accompagnées de leurs licences OFL. Aucune licence générale n’est attribuée aux autres fichiers.
 
 Le site est statique. Pour l’afficher en local avec les carnets, exécuter `python -m http.server 8000` depuis bd et ouvrir http://localhost:8000/ .

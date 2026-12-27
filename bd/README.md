@@ -1,6 +1,6 @@
 # La planche de bande dessinée ou unicité reproductible
 
-Clémentine Allais et Aristide Martin, Université Paris Sciences et Lettres, décembre 2026. Document de travail.
+Clémentine Allais et Aristide Martin, Université Paris Sciences et Lettres, décembre 2026. Version finale.
 
 [Site](https://clementine-allais.github.io/Clementine_Allais_web/bd/) · [Article](documents/article.pdf) · [Méthode](documents/methode.pdf) · [Entretien du 23 octobre 2026](documents/entretien.txt) · [Citer](citation.bib)
 

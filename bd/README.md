@@ -4,7 +4,7 @@
 *Clémentine Allais & Aristide Martin — Université Paris Sciences et Lettres (PSL), décembre 2026*  
 Site compagnon de l'étude : https://clementine-allais.github.io/Clementine_Allais_web/bd/
 
-[Article intégral](documents/article.pdf) · [Annexe](documents/methode.pdf) · [Entretien](documents/entretien.txt) · [Galerie](https://clementine-allais.github.io/Clementine_Allais_web/bd/resultats.html) · [Au-delà de l’article](https://clementine-allais.github.io/Clementine_Allais_web/bd/complements.html) · [Fiches](rapports/fiches_analyses/README_INDEX_RAPPORTS.md) · [Citation](CITATION.cff)
+[Article intégral](documents/article.pdf) · [Sources LaTeX de l’article](documents/sources-tex.zip) · [Annexe](documents/methode.pdf) · [Entretien](documents/entretien.txt) · [Galerie](https://clementine-allais.github.io/Clementine_Allais_web/bd/resultats.html) · [Au-delà de l’article](https://clementine-allais.github.io/Clementine_Allais_web/bd/complements.html) · [Fiches](rapports/fiches_analyses/README_INDEX_RAPPORTS.md) · [Citation](CITATION.cff)
 
 ---
 
@@ -82,7 +82,8 @@ L’archive de recherche conserve le code de collecte, les carnets avec sorties 
 - [21 notebooks et 15 scripts Python](notebooks/code-bd.zip), avec le lanceur Windows. Cette archive ne contient pas les données. Les liens courts historiques des neuf carnets restent valables.
 - [Collecte et transcription](notebooks/01_collecte/), [paramètres de Qwen](notebooks/01_collecte/PROMPT_ET_CONFIG_VISION_QWEN.md), [préparation](scripts/01_preparation/) et [annotation](scripts/02_annotation/). Les chemins Google Drive, les fichiers de collecte et la source audio dépendent de l’environnement local. Pour relancer une annotation, travailler sur une copie de la validation humaine.
 - [Scripts d’analyse historiques](scripts/analysis_legacy/). Leurs chemins et leurs spécifications renvoient à des étapes antérieures. Pour les résultats actualisés, utiliser les neuf carnets et le générateur harmonisé.
-- [17 figures PDF](figures/figures-pdf.zip) et [sources LaTeX avec les huit images PNG nécessaires](documents/sources-tex.zip). Pour compiler avec pdfLaTeX, conserver cette arborescence et se placer dans `rapports/livrables_partage/`.
+- [Sources LaTeX de l’article final](documents/sources-tex.zip). Ouvrir `Article_BD.tex` à la racine de l’archive décompressée. Les 17 figures et les 4 tableaux se trouvent dans `figures/`. Pour retrouver la pagination de 54 pages, suivre les deux étapes de compilation avec Tectonic indiquées dans `LIRE_MOI.txt`.
+- [17 graphiques de recherche en PDF](figures/figures-pdf.zip) et [sources de l’annexe et de la partie II avec les huit images PNG nécessaires](documents/sources-documents-travail.zip). Pour ces deux documents de travail, utiliser pdfLaTeX depuis `rapports/livrables_partage/`.
 - [Partie II, document de travail](documents/partie-ii.pdf). Les notes, la feuille de route et l’audit documentent des versions intermédiaires. Les six illustrations manquantes des fiches 01, 02, 03, 06, 07 et 10 ont été produites à partir des scripts correspondants.
 - Pour afficher le site localement depuis `bd`, lancer `python -m http.server 8000` puis ouvrir http://localhost:8000/.
 

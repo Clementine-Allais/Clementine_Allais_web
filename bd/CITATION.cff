@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ces données, ce code ou ces résultats, merci de citer l'étude ci-dessous."
+title: "La planche de bande dessinée ou unicité reproductible : ventes aux enchères de bande dessinée en France (2000-2026)"
+type: software
+authors:
+  - family-names: "Allais"
+    given-names: "Clémentine"
+    affiliation: "Université Paris Sciences et Lettres (PSL)"
+  - family-names: "Martin"
+    given-names: "Aristide"
+    affiliation: "Université Paris Sciences et Lettres (PSL)"
+date-released: "2026-12-30"
+url: "https://clementine-allais.github.io/Clementine_Allais_web/bd/"
+keywords:
+  - bande dessinée
+  - planches originales
+  - marché de l'art
+  - ventes aux enchères
+  - prix hédoniques
+  - vision par ordinateur
+  - artification
+license: MIT

@@ -1,0 +1,332 @@
+% ==============================================================================
+% Projet BD — Partie II : La formation de la valeur marchande des originaux
+% Document de travail consolidé, 100 % synchronisé sur les notebooks exécutés
+% (01a à 08), l'IPC INSEE officiel (base 100 = 2015) et le modèle intrinsèque
+% sans variable maison en spécification principale (contrôle à maison égale en
+% robustesse).
+% ==============================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[french]{babel}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareUnicodeCharacter{20AC}{\mbox{\texteuro}}
+
+% Numérotation alignée sur la Partie I (I -> II ; Table 1 -> Tables 2 à 5)
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Roman{section}.\arabic{subsection}}
+\setcounter{section}{1}
+\setcounter{table}{1}
+
+\captionsetup{
+  font=small,
+  labelfont=sc,
+  labelsep=endash,
+  justification=centering
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.2em}
+\linespread{1.12}
+
+\title{\vspace{-1.2cm}\normalsize Projet BD — Document de travail pour partage et reformulation\\[0.3em]
+\Large\bfseries Partie II — La formation de la valeur marchande des originaux\\[0.2em]
+\normalsize\normalfont Synthèse des résultats empiriques (2000–2026) — Base de discussion pour la rédaction finale}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+\noindent\textit{Note à l'intention de Clémentine :} ce document rassemble et met en ordre l'ensemble des résultats statistiques produits pour la seconde partie (100\,\% traçables sur les notebooks exécutés \texttt{01a} à \texttt{08}), afin qu'ils soient directement compréhensibles, discutables et librement reformulables dans le manuscrit final. Les formules détaillées, les audits qualité et le dictionnaire des variables figurent dans l'annexe méthodologique séparée ; quelques pistes bibliographiques indicatives (non consultées directement ici) sont signalées en toute fin de document.
+
+% ==================== DEBUT PARTIE II ====================
+
+\section{La formation de la valeur marchande des originaux de bande dessinée}
+
+La première partie a montré que la planche originale occupe une place singulière, à la croisée de deux logiques : celle de l'objet unique, façonné par une technique et un support matériels propres, et celle du fragment d'un récit diffusé à grande échelle par l'édition. Reste à observer comment ces deux dimensions se combinent concrètement dans les résultats des ventes aux enchères, en distinguant ce qui tient aux propriétés intrinsèques de l'objet, à la notoriété et à la rareté de son créateur, et au tri qualitatif opéré en amont par les maisons de ventes.
+
+Pour y répondre, nous analysons le corpus de ventes publiques constitué pour cette étude en quatre étapes. Nous décrivons d'abord l'architecture du marché, l'écart croissant qui s'est creusé entre originaux et albums imprimés depuis le début des années 2010, ainsi que les tensions observées depuis 2023 (II.1). Nous confrontons ensuite l'unicité matérielle d'une planche à sa rareté économique réelle, en examinant le rythme de mise en vente des auteurs vivants, l'effet du décès et le poids de l'âge d'or d'une série (II.2). Nous pénétrons alors à l'intérieur même de la planche, grâce à une analyse automatisée des images validée par un contrôle humain, afin de voir si les enchères récompensent davantage la force plastique d'une image autonome ou sa place dans la narration (II.3). Enfin, nous réunissons l'ensemble de ces critères intrinsèques dans un modèle d'ensemble distinguant la vente et le prix, afin de hiérarchiser ce que les données expliquent — et ce qui demeure du ressort de l'expertise humaine (II.4).
+
+% ------------------------------------------------------------------------------
+\subsection{Structure du marché, cycle d'artification et tensions récentes (2000–2026)}
+
+L'étude s'appuie sur un corpus de 104\,564 lots proposés entre 2000 et 2026 au cours de 289 vacations organisées par sept maisons françaises représentatives du marché parisien : deux maisons internationales de prestige (\textit{Artcurial} et \textit{Christie's Paris}), un opérateur issu de la galerie (\textit{Daniel Maghen Enchères}) et quatre maisons spécialisées de l'Hôtel Drouot (\textit{Tessier \& Sarrou}, \textit{Vermot \& Associés}, \textit{Coutau-Bégarie} et \textit{Millon}).\footnote{Le protocole détaillé de collecte, d'harmonisation et le dictionnaire des 62 variables figurent dans l'annexe méthodologique séparée. Le champ couvre les enchères publiques françaises spécialisées et n'inclut ni les ventes privées en galerie, ni les ventes organisées en Belgique.} Deux précautions garantissent la fiabilité des comparaisons. Tous les montants ont été ramenés au prix marteau hors frais acheteur et corrigés de l'inflation à l'aide de la série annuelle officielle de l'INSEE (euros constants 2025), ce qui évite de confondre une hausse réelle de valeur avec la hausse générale des prix sur vingt-six ans. Par ailleurs, certaines maisons retirant leurs lots invendus de leurs archives en ligne (notamment \textit{Artcurial}), tous les taux de vente sont calculés exclusivement sur les 73\,666 lots issus de vacations où vendus et invendus sont intégralement publiés.\footnote{Les adjudications d'\textit{Artcurial} restent pleinement utilisées pour analyser les niveaux de prix des lots vendus, mais sont écartées des calculs de taux de vente afin d'éviter un biais artificiel vers 100\,\%.}
+
+Après vérification des catalogues et rapprochement avec la base bibliographique \textit{Bédéthèque}, le cœur de notre enquête réunit 34\,791 œuvres originales (un tiers du corpus), dont 88,6\,\% — et 92,2\,\% des planches — sont rattachées à un auteur identifié.\footnote{À la suite de l'entretien avec Florian Bourguet, une vérification des lots classés en fac-similés a permis de restituer 1\,100 œuvres originales mal classées à cause des mentions «~d'après~» ou «~hommage~». Un contrôle manuel sur 50 lots nouvellement appariés à la Bédéthèque confirme une précision de 98\,\%.} Le tableau~\ref{tab:stats_desc} en résume les grands ordres de grandeur. Deux constats se dégagent d'emblée. D'abord, la distribution des prix est très asymétrique : la moitié des originaux vendus s'échangent sous 650\,€, alors que la moyenne atteint 4\,538\,€ (pour 109,2 millions d'euros cumulés), tirée par une minorité de pièces patrimoniales. Ensuite, le support et le format hiérarchisent fortement les prix : une couverture originale (1\,581\,€ en médiane) vaut plus du double d'une planche intérieure (730\,€) et plus du triple d'un dessin isolé (491\,€). Parmi les planches elles-mêmes, le passage d'un petit format proche du A4 (346\,€) à un grand format ou une double planche (1\,208\,€) multiplie le prix médian par 3,5 ($p < 0{,}001$).
+
+\begin{table}[htbp]
+\centering
+\caption{Repères descriptifs des œuvres originales (2000–2026, euros constants 2025, Notebook 04)}
+\label{tab:stats_desc}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Catégorie ou format & Effectif (part) & Prix médian (Q25–Q75) & Taux de vente & Repère complémentaire \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{A. Grandes familles d'œuvres originales (34\,791 lots ; 24\,068 vendus ; 109,2\,M€ cumulés)}} \\
+Ensemble des œuvres originales & 34\,791 (100,0\,\%) & 650\,€ (239–2\,453) & 66,2\,\% & Moyenne : 4\,538\,€ \\
+\quad Planches originales & 17\,533 (50,4\,\%) & 730\,€ (278–2\,810) & 67,5\,\% & 92,2\,\% auteur identifié \\
+\quad Dessins et illustrations & 14\,189 (40,8\,\%) & 491\,€ (169–1\,587) & 63,8\,\% & Croquis et grandes œuvres mêlés \\
+\quad Couvertures originales et projets & 3\,069 (8,8\,\%) & 1\,581\,€ (454–6\,503) & 69,3\,\% & Support le plus valorisé \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{B. Les quatre formats courants de planches originales (16\,439 planches mesurées ; 11\,413 vendues)}} \\
+Petit format ($\approx$ A4, $< 900\,\text{cm}^2$) & 2\,483 (15,1\,\%) & 346\,€ (Q75 : 1\,086) & 70,6\,\% & Médiane $31{,}5 \times 22{,}0$\,cm \\
+Format moyen ($\approx$ A3, $900\text{--}1\,400\,\text{cm}^2$) & 5\,204 (31,7\,\%) & 605\,€ (Q75 : 1\,822) & 66,0\,\% & Médiane $40{,}1 \times 30{,}0$\,cm \\
+Format classique franco-belge ($1\,400\text{--}2\,000\,\text{cm}^2$) & 6\,354 (38,7\,\%) & 968\,€ (Q75 : 4\,113) & 67,3\,\% & Médiane $48{,}0 \times 35{,}7$\,cm \\
+Grand format / double ($\ge 2\,000\,\text{cm}^2$) & 2\,398 (14,6\,\%) & 1\,208\,€ (Q75 : 4\,348) & 67,3\,\% & Écart de prix $p < 0{,}001$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{C. Autres caractéristiques observables (originaux, 34\,791 lots ; auteurs identifiés, 30\,817 lots)}} \\
+Œuvre signée / Œuvre dédicacée & 54,8\,\% / 4,3\,\% & — & — & Mentions de catalogue \\
+Encre de Chine / Aquarelle-gouache\textsuperscript{a} & 85,4\,\% / 3,5\,\% & — & — & Couleur directe sur planches : 12,7\,\% \\
+Numéro de tome identifié & 5\,977 (17,2\,\%) & Tome 4 & — & Audit manuel : 94\,\% d'exactitude \\
+Auteur décédé lors de la vente & 45,7\,\% & — & — & 19,3\,\% auteurs canoniques \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+\begin{minipage}{0.96\linewidth}
+\footnotesize\textit{Lecture :} les taux de vente portent sur les 23\,216 originaux issus de ventes publiant les invendus. Comparaison de prix entre les quatre formats de planches : écart hautement significatif (test de Kruskal-Wallis par rangs : $H = 628{,}67$, $p = 6{,}14\times 10^{-136}$ ; corrélation surface–prix $\rho = +0{,}244$, $p < 0{,}001$). \textsuperscript{a}La technique principale de catalogue ne retient qu'une mention dominante ; l'examen visuel de la section II.3 montre que 12,7\,\% des planches comportent de la couleur directe.
+\end{minipage}
+\end{table}
+
+L'observation du marché sur vingt ans révèle ensuite un basculement majeur : le mouvement d'artification analysé en première partie a provoqué, à partir de 2012–2014, un divorce durable entre le marché des œuvres originales et celui des albums imprimés. Le chiffre d'affaires réel des enchères atteint un premier sommet en 2014 (15,7 millions d'euros, suivi de 15,4 millions en 2016), au moment où \textit{Christie's Paris} ouvre des ventes dédiées et où les records se multiplient chez \textit{Artcurial}. Pour suivre l'évolution des prix dans le temps sans qu'elle soit faussée par l'entrée échelonnée des archives de maisons (notamment l'arrivée de \textit{Vermot} en 2013) ni par les changements d'auteurs d'une année sur l'autre, nous construisons deux indices de prix réels «~à auteur, maison et type d'objet constants~» (base 100 en 2008, figure~\ref{fig:indice_hedonique}).\footnote{Indices estimés par régression statistique du prix réel 2025 sur les années de vente en neutralisant l'effet propre de chaque auteur, de chaque maison et du type de lot (Notebook~03 : 18\,051 originaux, 70\,\% de la variation expliquée ; 8\,988 albums en édition originale, 37\,\% expliquée). La formule exacte figure dans l'annexe méthodologique (section A.5).}
+
+La divergence est frappante. Pour les œuvres originales, l'indice réel grimpe nettement dès 2013–2014 (138 en 2014, $p < 0{,}001$), se maintient autour de 170 entre 2015 et 2018, puis culmine à 196 en 2022 — soit presque un doublement en valeur réelle depuis 2008 ($p < 0{,}001$) — avant de corriger sensiblement à 133 en 2025 ($-32\,\%$ en trois ans, $p < 0{,}001$). Dans le même temps, les albums en édition originale s'érodent dès le début des années 2010 : un album qui valait 100\,€ en 2008 ne vaut plus en moyenne que 75\,€ en 2014, 53\,€ au creux de 2019 et 81\,€ en 2025 (en pouvoir d'achat constant). Entre 2000–2009 et 2023–2025, la part des albums dans le chiffre d'affaires global chute de 30\,\% à 8\,\% et leur taux de vente recule de 91\,\% à 67\,\%. Conformément à la remarque de Florian Bourguet sur l'afflux de collections issues de successions, la comparaison à titre identique et hors états neufs entre 2005–2016 et 2020–2025 confirme une perte de valeur réelle de moitié sur des classiques comme les éditions originales de \textit{Blueberry} (de 238\,€ à 115\,€, $-52\,\%$, $p < 0{,}001$) ou \textit{Le Secret de l'Espadon} (de 648\,€ à 312\,€, $-52\,\%$, $p = 0{,}007$ ; Notebook~03).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../../figures/cycle_marche/02_indice_hedonique_reel_originaux_vs_albums.png}
+\caption{Évolution comparée des prix réels à auteur et maison constants (base 100 en 2008, euros constants 2025) : œuvres originales contre albums en édition originale}
+\label{fig:indice_hedonique}
+\end{figure}
+
+Le repli des œuvres originales depuis 2023 ne touche cependant pas tous les segments de la même manière. En classant les lots d'après leur estimation de départ (avant la vente, ce qui permet d'inclure les invendus sans biais) entre la période d'expansion (2015–2022) et la période récente (2023–2026), le marché des originaux apparaît pris dans un «~double étau~» (figure~\ref{fig:double_etau}, Notebook~05). En entrée de gamme (lots estimés à moins de 300\,€), le nombre annuel d'originaux mis en vente sur années pleines a plus que doublé (de 518 lots par an en 2015–2022 à 1\,113 lots par an en 2023–2025, soit $\times 2{,}15$) : le marché sature, les invendus montent de 32,8\,\% à 39,7\,\% ($p < 0{,}001$, hausse confirmée même en retirant \textit{Vermot \& Associés}, $p < 0{,}001$) et le prix médian réel recule de 31\,\% (de 170\,€ à 118\,€, $p < 0{,}001$). Au sommet du marché (lots estimés à 10\,000\,€ et plus), la tension prend la forme inverse d'un gel sélectif : les vendeurs retiennent leurs pièces — le volume annuel présenté sur années pleines chute de 41\,\%, passant de 144 à 85 lots par an — tandis que les invendus passent de 14,7\,\% à 20,1\,\% ($p = 0{,}069$ ; $p = 0{,}051$ hors \textit{Vermot}). Seules les pièces irréprochables se vendent, ce qui tire mécaniquement vers le haut le prix médian des lots qui trouvent preneur (de 17\,406\,€ à 25\,556\,€) — illustrant mot pour mot le diagnostic de Florian Bourguet : «~l'exceptionnel va se maintenir, mais en fait, dans ce qu'ils ont fait, il y a des milliers de dessins~».\footnote{Entretien réalisé avec Florian Bourguet.} Quant au milieu de gamme (300 à 10\,000\,€), les ventes ne conservent un taux de succès stable qu'au prix d'estimations revues à la baisse par les experts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../../figures/analyses/fig08_barometre_souffrance_par_gamme.png}
+\caption{Tension par gamme d'estimation (2015–2022 contre 2023–2026) : évolution du taux d'invendus sur les ventes complètes, avec contrôle hors \textit{Vermot \& Associés}}
+\label{fig:double_etau}
+\end{figure}
+
+Le devenir des invendus confirme ce durcissement (Notebook~02). Au premier passage en salle, les œuvres originales échouent nettement plus souvent que les albums (33,8\,\% d'invendus contre 24,5\,\%, $p < 0{,}001$), car les vendeurs d'originaux — dessinateurs vivants ou collectionneurs — acceptent plus difficilement de céder leurs pièces sans un prix de réserve élevé. Le suivi de 2\,344 lots invendus représentés plus tard montre qu'ils repassent presque toujours dans la même maison (99,4\,\% des cas) après un délai médian de 230 jours (sept mois et demi). Lorsque la maison parvient à faire baisser l'estimation (ce qui arrive dans 59\,\% des cas, pour une baisse médiane de 22\,\%), la chance de vendre au second passage bondit de 38\,\% à 51\,\% ($p < 0{,}001$). Signe du climat plus difficile depuis 2023, ce taux de rattrapage recule toutefois de 63\,\% en 2015–2018 à 41\,\% en 2023–2026 ($p < 0{,}001$).\footnote{Sur les 173 vacations complètes d'au moins 50 lots (Notebook~02), le taux de vente médian s'établit à 72,6\,\%. La réussite financière d'une vente (montant total adjugé rapporté aux estimations) est plus étroitement liée à la part des lots dépassant leur estimation haute ($\rho = +0{,}75$, $p < 0{,}001$) qu'au seul pourcentage de lots vendus ($\rho = +0{,}70$, $p < 0{,}001$), preuve du rôle moteur des prix d'appel attractifs.} Or, si des objets matériellement uniques peuvent à la fois saturer le bas du marché et se raréfier au sommet, c'est bien que l'unicité physique d'une planche ne suffit pas à fonder sa rareté économique.
+
+% ------------------------------------------------------------------------------
+\subsection{Unicité matérielle contre rareté économique : auteur, flux d'offre et ancrage éditorial}
+
+Comme le rappelait la première partie à propos de Jacques-Erick Piette, chaque planche originale est unique par nature, mais un dessinateur actif laisse derrière lui des milliers de pages. La rareté qui fait le prix ne dépend donc pas seulement du fait qu'un dessin existe en un seul exemplaire : elle se construit à travers la cadence à laquelle les œuvres d'un auteur vivant arrivent en salle, la manière dont ses héritiers gèrent son fonds après sa mort, et la place exacte de la planche dans l'histoire éditoriale d'une série.
+
+Chez les dessinateurs vivants, on ne peut pas mesurer la rareté en comptant simplement combien de lots ils ont vendus, car les artistes les plus célèbres passent souvent aux enchères tout en se vendant cher. Pour contourner ce piège, deux indicateurs simples se révèlent très parlants (Notebook~05). Le premier mesure le temps écoulé depuis la vente précédente du même artiste : sur 9\,401 originaux d'auteurs vivants (344 dessinateurs), plus un auteur s'est fait rare en salle, plus sa pièce suivante se vend cher, avec une prime moyenne de $+19\,\%$ après un an d'absence par rapport à une apparition datant d'une semaine ($p < 0{,}001$).\footnote{Estimation à auteur, année, maison, nature d'œuvre et surface constants sur dates de vente distinctes (Notebook~05). Par tranche de délai par rapport à une apparition de moins d'un mois, la prime atteint $+14\,\%$ entre 1 et 3 mois ($p = 0{,}006$) et $+24\,\%$ au-delà de deux ans ($p < 0{,}001$).} Le second indicateur tient à l'avancement en âge du créateur : à notoriété et nombre d'albums publiés comparables (11\,415 originaux, 1\,131 auteurs vivants), le prix progresse en moyenne de $+1{,}3\,\%$ par année d'âge supplémentaire ($p < 0{,}001$), atteignant $+66\,\%$ chez les auteurs de 75 ans et plus face aux moins de 45 ans ($p < 0{,}001$) — un écart qui reflète à la fois l'anticipation d'une fin de production et un effet de génération ou de nostalgie des acheteurs.\footnote{Notons également que la rareté la plus stricte échappe par définition aux enchères : certains artistes conservent l'intégralité de leur atelier, à l'image de François Bourgeon dont aucune planche originale n'apparaît dans nos 289 ventes en vingt-six ans.}
+
+L'effet du décès de l'auteur confirme que c'est la gestion de l'offre — et non la mort en soi — qui gouverne les prix (Notebook~05). Contrairement à l'idée reçue d'une hausse automatique au décès, le suivi des 91 auteurs décédés entre 2001 et 2025 et vendus au moins deux fois avant puis deux fois après leur mort (4\,777 originaux, figure~\ref{fig:effet_mort}) montre un effet moyen nul ($-3{,}3\,\%$, $p = 0{,}61$). Mais cette moyenne cache une cassure très nette selon le prestige de l'artiste, conforme aux observations de Florian Bourguet, qui relève : «~alors pas par exemple comme Sempé où c'est extrêmement bien géré […] mais sur des auteurs secondaires, dès qu'il y a plus de planches qui arrivent sur le marché, ça peut baisser les prix~». Chez les grands noms patrimoniaux (dont la médiane dépassait déjà 2\,000\,€ de leur vivant), le décès s'accompagne d'une hausse moyenne de $+22\,\%$ à qualité comparable ($p = 0{,}002$).\footnote{Sur un panel élargi aux 129 auteurs observés au moins une fois avant et une fois après leur disparition (5\,397 lots, Notebook~05), l'effet reste nul en moyenne ($-1{,}8\,\%$, $p = 0{,}77$) et positif uniquement chez les grands auteurs ($+20{,}5\,\%$, $p = 0{,}004$).} Chez les auteurs intermédiaires ou plus modestes, la tendance est au contraire orientée à la baisse ($-6\,\%$ à $-11\,\%$). Si la relation entre volume post-décès et variation de prix n'est pas linéaire sur l'ensemble des 77 auteurs mesurés ($\rho = +0{,}07$, $p = 0{,}55$, certains grands noms absorbant aisément un surcroît d'offre), le panneau~B de la figure~\ref{fig:effet_mort} illustre deux régimes extrêmes : lorsque les héritiers distillent les œuvres au compte-gouttes, les prix progressent nettement (\textit{Albert Uderzo}, \textit{Jean Giraud}, \textit{Sempé}) ; lorsque la famille liquide brutalement tout un fonds d'atelier en quelques ventes, le flux annuel est multiplié par 16 à 24 et les prix unitaires s'effondrent de moitié à deux tiers (\textit{Louis Cance} $-53\,\%$, \textit{Patrice Serres} $-60\,\%$, \textit{Jean-Claude Cassini} $-71\,\%$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../../figures/analyses/fig05_effet_mort_et_inondation_successorale.png}
+\caption{Effet du décès de l'auteur sur les prix réels (91 auteurs observés avant et après leur mort, 4\,777 originaux) et comparaison avec l'afflux d'œuvres mis en vente après le décès}
+\label{fig:effet_mort}
+\end{figure}
+
+Au-delà du volume mis en vente, la rareté désirée par les acheteurs dépend étroitement de l'ancrage de la planche dans un moment reconnu de l'œuvre publiée (Notebook~05). L'identification du numéro de tome exact (validée à 94\,\% lors d'un contrôle manuel sur 50 lots) met en évidence une loi strictement opposée entre albums et planches originales, pour un même auteur. Sur les albums en édition originale (4\,512 lots), la valeur décroît continûment du premier tome vers la fin de la série, portée par la rareté historique des tout premiers tirages : un tome~1 vaut en moyenne cinq fois plus cher qu'un tome~21 ou au-delà ($+64\,\%$ pour le tome~1 et $-68\,\%$ pour les tomes~21 et suivants par rapport aux tomes~4 à 10, $p < 0{,}001$). Sur les planches originales (3\,341 lots, 301 auteurs), la courbe dessine au contraire une cloche : les tout premiers albums, où le trait se cherche encore, subissent une décote ($-15\,\%$ sur les tomes~2 et 3 par rapport aux tomes~4 à 10, $p = 0{,}008$), les tomes centraux forment un plateau d'âge d'or graphique, puis les tomes tardifs décrochent à leur tour ($-22\,\%$ au-delà du tome~20, $p = 0{,}035$).
+
+L'exemple de \textit{Thorgal} (Grzegorz Rosinski, Notebook~07) illustre concrètement cette logique. Sur les 311 lots de la série recensés (1,23 million d'euros au total), les originaux de Rosinski concentrent à eux seuls 97\,\% du chiffre d'affaires, tandis que les planches dessinées par les repreneurs des \textit{Mondes de Thorgal} se vendent 94\,\% moins cher en médiane (708\,€ contre 11\,515\,€, $p < 0{,}001$), prolongeant le constat de la partie~I sur les séries reprises. En examinant les 58 planches de Rosinski dont le numéro de tome est connu, sans imposer de découpage arbitraire, les données font apparaître d'elles-mêmes une cassure nette exactement après le tome~12 (fin du cycle du \textit{Pays Qâ}, 1987) : à partir du tome~13, les prix chutent de plus de moitié ($-56\,\%$, $p = 0{,}002$) et la part de planches vendues tombe de 87\,\% à 55\,\% ($p = 0{,}030$).\footnote{Test statistique balayant automatiquement toutes les coupures possibles entre le tome~3 et le tome~16 sans hypothèse a priori, confirmé par 2\,000 simulations aléatoires ($p = 0{,}002$) et inchangé lorsqu'on tient compte du format et de la maison de ventes (Notebook~07). Un découpage alternatif centré sur les tomes~9 à 16 est rejeté ($p = 0{,}79$).}
+
+Un second résultat est tout aussi instructif : au début de la série, les tomes~1 à 3 apparaissent bien légèrement en retrait (médiane 14\,339\,€ contre 16\,218\,€ pour les tomes~4 à 12, soit $-26\,\%$ à période constante), mais l'écart n'est pas statistiquement établi sur ce petit effectif ($p = 0{,}25$). Loin d'être un simple résultat négatif, cette nuance recoupe exactement la tension relevée par Florian Bourguet : «~tout le monde préfère la période entre le tome~4 et le tome~12 […] parce que s'il n'y a pas beaucoup de planches du tome~1, finalement elles vont mieux se vendre parce que les gens qui veulent les premières planches d'un auteur ils vont intervenir~» (les rares planches de \textit{La Magicienne trahie}, tome~1, atteignant 21\,741\,€ en médiane). Enfin, la figure~\ref{fig:thorgal_continu} montre que la baisse apparente des planches \textit{Thorgal} depuis 2022 ($-37\,\%$ en médiane brute, de 19\,119\,€ à 12\,063\,€) n'est qu'un trompe-l'œil : elle disparaît totalement dès que l'on tient compte du numéro de tome ($p = 0{,}65$). La cote des grandes planches de l'âge d'or ne s'est pas effondrée ; ce sont simplement les planches des tomes~4 à 12 qui se sont faites plus rares aux enchères (leur part reculant de 64\,\% à 33\,\% entre 2017–2021 et 2022–2026).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{../../figures/analyses/fig10b_thorgal_maturite_et_evolution_controlee.png}
+\caption{Évolution réelle du prix des planches originales de \textit{Thorgal} (Rosinski, 58 planches) après prise en compte du numéro de tome}
+\label{fig:thorgal_continu}
+\end{figure}
+
+L'auteur, le rythme de ses ventes et l'âge d'or de sa série pèsent donc lourdement. Mais une question essentielle, posée dès la fin de la première partie, reste ouverte : à auteur et format comparables, le marché récompense-t-il ce qui rapproche la planche d'un tableau autonome ou ce qui l'inscrit dans la lecture d'un récit ?
+
+% ------------------------------------------------------------------------------
+\subsection{Image autonome ou fragment de récit ? Le poids des qualités plastiques et narratives}
+
+Les catalogues d'enchères décrivant rarement ce qui figure à l'intérieur d'une planche, nous avons utilisé un outil de vision par ordinateur sur les photographies disponibles afin de relever systématiquement le nombre de cases, la présence de bulles de texte, la couleur directe, l'état achevé ou crayonné, ainsi que la présence d'un personnage féminin ou d'un registre glamour (Notebook~06). Pour éviter de faire confiance aveuglément à un algorithme, un contrôle humain en aveugle a été mené sur 50 planches tirées au hasard.\footnote{Protocole complet, modèle utilisé (\texttt{Qwen2.5-VL-3B}) et détail des accords humains–IA présentés en annexe A.4.} Cette vérification a d'abord permis de repérer et d'écarter une anomalie technique touchant les images d'une maison (\textit{Coutau-Bégarie}), laissant un ensemble certifié de 11\,027 planches propres sur cinq maisons (\textit{Christie's} ne diffusant pas d'images exploitables dans son archive). Elle a ensuite confirmé une concordance solide sur les six critères retenus (accord de 75\,\% à 92\,\% sur la couleur, les bulles, la présence féminine, le registre glamour et le crayonné ; très forte corrélation sur le nombre de cases, $\rho = +0{,}83$, $p < 0{,}001$), tout en conduisant à écarter des conclusions principales les indicateurs non validés (notamment la richesse du décor, $\kappa = 0{,}11$, $p = 0{,}68$) ainsi que les variables non auditées à la main — en particulier la détection automatique d'un «~gros plan du héros~», qu'un modèle générique ne connaissant pas les séries ne peut certifier de manière fiable.\footnote{Le détail des indicateurs audités, non audités et écartés figure dans la section A.4 et le tableau A.3 de l'annexe méthodologique.}
+
+Afin de mesurer la valeur intrinsèque des qualités plastiques d'une planche sans la réduire artificiellement par un contrôle *a posteriori* sur la maison de ventes (une planche en couleur directe ou glamour étant plus souvent orientée vers les grandes salles précisément parce qu'elle est plus recherchée), le tableau~\ref{tab:vision_fe} présente les estimations à auteur, année et format constants (7\,381 planches vendues sur 438 auteurs), accompagnées en colonne de contrôle de la vérification «~à maison égale~» (Notebook~06).
+
+\begin{table}[htbp]
+\centering
+\caption{Impact des critères visuels validés sur le prix et la vente (7\,381 planches, 438 auteurs, Notebook 06)}
+\label{tab:vision_fe}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Critère visuel validé & \multicolumn{2}{c}{Prix (modèle intrinsèque)} & \multicolumn{2}{c}{Contrôle à maison égale} & \multicolumn{2}{c}{Effet sur la vente} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+(Réf. : planche classique de 5 à 7 cases) & Effet (\%) & $p$-value & Effet (\%) & $p$-value & pts de \% & $p$-value \\
+\midrule
+Couleur directe & \textbf{+23,6\,\%} & $< 0{,}001$ & \textbf{+14,0\,\%} & 0,021 & +1,2 pt & 0,653 \\
+Registre glamour / pin-up & \textbf{+23,3\,\%} & $< 0{,}001$ & \textbf{+15,8\,\%} & 0,005 & +3,2 pts & 0,484 \\
+Personnage féminin au premier plan & \textbf{+15,4\,\%} & $< 0{,}001$ & \textbf{+10,7\,\%} & 0,004 & +1,8 pt & 0,302 \\
+Présence de bulles de texte & \textbf{$-$10,9\,\%} & $< 0{,}001$ & \textbf{$-$8,5\,\%} & $< 0{,}001$ & $-0{,}2$ pt & 0,912 \\
+Crayonné ou esquisse non encrée & \textbf{$-$15,7\,\%} & 0,002 & \textbf{$-$12,4\,\%} & 0,008 & +1,4 pt & 0,509 \\
+Planche en une seule case & +5,0\,\% & 0,540 & +0,6\,\% & 0,933 & +0,3 pt & 0,928 \\
+Planche de 2 à 4 cases (dont strips / demi-pl.) & $-$9,4\,\% & 0,052 & \textbf{$-$10,3\,\%} & 0,023 & $-1{,}8$ pt & 0,449 \\
+Planche très dense (8 cases et plus) & +4,7\,\% & 0,103 & +4,2\,\% & 0,106 & $-1{,}9$ pt & 0,169 \\
+\midrule
+Effectifs étudiés & \multicolumn{4}{c}{7\,381 planches vendues (438 auteurs)} & \multicolumn{2}{c}{6\,012 planches (431 aut.)} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+\begin{minipage}{0.96\linewidth}
+\footnotesize\textit{Lecture :} estimations comparant chaque auteur à lui-même à année, surface, signature et dédicace constantes (erreurs-types regroupées par auteur, Notebook~06). Sur la probabilité de vente à maison égale, les planches très denses de 8 cases et plus affichent un recul de $-2{,}6$ points ($p = 0{,}049$), et les crayonnés reculent de $-4{,}3$ points en modèle Probit (Notebook~08, $p = 0{,}034$).
+\end{minipage}
+\end{table}
+
+Trois enseignements très nets se dégagent, et tous résistent à la vérification au sein d'une même maison. Premièrement, les bulles de texte pénalisent nettement le prix : une planche comportant des phylactères se vend en moyenne 10,9\,\% moins cher qu'une planche muette du même dessinateur ($p < 0{,}001$, et encore $-8{,}5\,\%$ à maison égale, $p < 0{,}001$), la décote s'accentuant à mesure que le nombre de bulles augmente ($p < 0{,}001$). Une planche destinée à être encadrée au mur souffre donc d'un texte trop présent. Deuxièmement, l'inachèvement est sanctionné : un crayonné non encré subit une décote d'environ 16\,\% ($p = 0{,}002$ ; $-12\,\%$ à maison égale), tandis que les planches très denses (huit cases et plus) se vendent légèrement moins facilement au sein d'une même salle ($-2{,}6$ points, $p = 0{,}049$).\footnote{La légère décote observée sur les planches de 2 à 4 cases ($-9{,}4\,\%$, $p = 0{,}052$ ; $-10{,}3\,\%$ à maison égale, $p = 0{,}023$) tient probablement au fait que cette catégorie mêle des mises en page aérées à des strips courts ou des demi-planches.} Troisièmement, les données nuancent fortement l'idée répandue selon laquelle une «~planche-tableau~» en une seule case vaudrait mécaniquement plus cher. En chiffres bruts, les 489 planches d'une seule case atteignent effectivement des sommets (médiane 1\,100\,€, soit $+50\,\%$ par rapport aux planches de 5 à 7 cases, et 77\,\% de lots vendus). Mais dès que l'on compare des planches d'un même auteur à taille égale — même sans contrôler la maison —, cet avantage disparaît complètement ($+5{,}0\,\%$, $p = 0{,}54$ ; $+0{,}6\,\%$ à maison égale). Leur prix élevé en brut s'explique donc surtout parce que ce sont certains auteurs déjà très cotés et des formats plus grands qui pratiquent la pleine page.
+
+Ces mesures permettent enfin de tester directement le versant plastique et féminin de l'hypothèse évoquée par Florian Bourguet à la fin de la première partie (l'identification du héros d'une série restant, elle, hors de portée d'une reconnaissance visuelle générique non auditée). La présence d'une femme au premier plan ($+15{,}4\,\%$, $p < 0{,}001$), un registre glamour ($+23{,}3\,\%$, $p < 0{,}001$) et la couleur directe ($+23{,}6\,\%$, $p < 0{,}001$) sont tous trois fortement valorisés. Surtout, l'association de ce sujet avec la couleur directe crée un effet démultiplicateur remarquable (figure~\ref{fig:synergie_vision}, Notebook~06). Chez un même auteur, réunir glamour et couleur directe sur une même planche (67 lots signés par 34 auteurs différents, tels que Gibrat, Bilal, Marini, Manara ou Guarnido) porte la prime à $+75{,}9\,\%$ ($p < 0{,}001$, et encore $+54{,}8\,\%$ à maison égale, où le surcroît propre à la combinaison atteint $+27{,}3\,\%$, $p = 0{,}019$). Le même mécanisme se vérifie sur un ensemble beaucoup plus large de 350 planches associant couleur directe et femme au premier plan ($+53{,}1\,\%$, $p < 0{,}001$ ; $+36{,}2\,\%$ à maison égale, $p = 0{,}003$ ; résultats intacts en retirant les cinq plus grands auteurs du marché). Fait intéressant, cette combinaison ne change pas significativement la probabilité qu'un lot se vende : elle agit exclusivement comme un accélérateur de bataille d'enchères lorsque plusieurs acheteurs se disputent la même pièce.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../../figures/analyses/fig09c_vision_interaction_glamour_femme_couleur.png}
+\caption{Effet combiné de la couleur directe et de la figure féminine ou glamour sur le prix réel des planches (modèle intrinsèque à auteur, année et format constants, 7\,381 planches)}
+\label{fig:synergie_vision}
+\end{figure}
+
+Le contenu visuel de la planche joue donc un rôle bien réel. Mais quel poids représente-t-il au juste lorsque l'on met en concurrence l'ensemble des déterminants intrinsèques — le nom de l'auteur, la taille de l'œuvre, son support, sa technique, sa rareté et son image —, et quelle part du prix échappe malgré tout à toute règle chiffrée ?
+
+% ------------------------------------------------------------------------------
+\subsection{Hiérarchiser les déterminants de la vente et du prix : modèle d'ensemble et part irréductible de l'expertise}
+
+Lors d'une vente aux enchères, tout se joue en deux temps : un lot doit d'abord trouver au moins un acquéreur au-dessus du prix de réserve (étape~1 : être vendu ou rester invendu), avant que la concurrence entre acheteurs ne fixe le montant final (étape~2 : le prix d'adjudication). Pour mesurer le poids réel de chaque qualité propre de l'œuvre sans biais de sélection *a posteriori* — puisqu'une pièce d'exception est orientée vers \textit{Christie's} ou \textit{Maghen} précisément en raison de sa qualité, et non l'inverse —, notre modèle principal exclut volontairement la maison de ventes et réunit tous les originaux rattachés à un auteur identifié (20\,239 lots pour la probabilité de vente ; 20\,578 lots vendus sur 827 auteurs pour le prix, expliquant 68\,\% de la variation des prix), avant de vérifier systématiquement la stabilité de chaque effet au sein d'une même maison (74\,\% expliqués) et sur les 7\,381 planches enrichies par l'analyse visuelle (77\,\% expliqués sans maison, 80\,\% avec maison).\footnote{Modèle en deux temps (Notebook~08) : estimation de la probabilité de vente sur les lots sains (étape~1), suivie d'une estimation du prix des lots vendus en comparant chaque auteur à lui-même (étape~2), avec double vérification à maison égale et hors \textit{Artcurial} (12\,656 lots sur le périmètre exact des six maisons de l'étape~1). Les équations détaillées figurent dans l'annexe méthodologique (section A.5).}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../../figures/analyses/fig11a_hurdle_liquidite_vs_prix_originaux.png}
+\caption{Comparaison des déterminants intrinsèques de la vente (panneau~A, en points de probabilité) et du prix réel à auteur et année constants (panneau~B, en \%, sans effet maison)}
+\label{fig:hurdle_ab}
+\end{figure}
+
+La comparaison des deux étapes (figure~\ref{fig:hurdle_ab} et tableau~\ref{tab:hurdle_synthese}) met en lumière quatre enseignements majeurs.
+
+D'abord, les qualités matérielles d'une œuvre pèsent très lourdement dans la formation du prix d'un même auteur. Sans écraser leur effet par le nom de la maison, une couverture originale se vend 70\,\% plus cher qu'une planche ($p < 0{,}001$), un agrandissement notable de la surface (presque un triplement) ajoute $+69\,\%$ ($p < 0{,}001$), une technique couleur (aquarelle ou gouache) apporte $+62\,\%$ ($p < 0{,}001$) et une signature $+32\,\%$ ($p < 0{,}001$), tandis qu'un dessin ou une illustration isolée s'échange 39\,\% en dessous d'une planche ($p < 0{,}001$, cette catégorie mêlant toutefois croquis rapides et grandes illustrations) et une apparition plus espacée dans le temps confirme son effet positif ($p < 0{,}001$). Tous ces effets demeurent hautement significatifs lorsque l'on impose le contrôle strict «~à maison égale~» (tableau~\ref{tab:hurdle_synthese}, dernière colonne) ainsi que lorsqu'on retire \textit{Artcurial} pour travailler exactement sur les six mêmes maisons qu'à l'étape~1 ($N = 12\,656$, tous $p < 0{,}001$).
+
+Ensuite, ce qui fait vendre un lot n'est pas toujours ce qui le fait vendre cher. Deux attributs matériels jouent positivement sur les deux tableaux : la technique couleur ($+9{,}0$ points de probabilité de vente et $+62\,\%$ sur le prix, $p < 0{,}001$) et la signature ($+6{,}2$ points de chance de vente et $+32\,\%$ sur le prix, $p < 0{,}001$), confirmant son rôle de repère minimal d'authentification. À l'opposé, la dédicace inverse le signe d'une étape à l'autre : elle tend à faciliter la vente ($+4{,}2$ points, $p = 0{,}057$ ; $+5{,}2$ points à maison égale, $p = 0{,}008$), mais réduit le prix de 36\,\% à auteur identique ($p < 0{,}001$), car les pièces dédicacées attirent un public plus large mais sont moins recherchées des grands collectionneurs que les pièces vierges. De même, une plus grande surface fait fortement monter le prix ($+69\,\%$) sans faciliter la vente ($+0{,}1$ point, et même $-2{,}2$ points à maison égale, $p = 0{,}003$) en raison de prix de réserve plus élevés. Enfin, une estimation anormalement gourmande par rapport à ce que laissent attendre l'auteur et les caractéristiques du lot pénalise immédiatement les chances de vente : $-1{,}4$ point sans tenir compte de la salle ($p = 0{,}015$), et surtout $-6{,}1$ points dès que l'on compare des lots au sein d'une même maison ($p < 0{,}001$), confirmant quantitativement le diagnostic de Florian Bourguet sur le rôle bloquant des réserves excessives.\footnote{L'écart entre $-1{,}4$ point (sans maison) et $-6{,}1$ points (au sein d'une même maison, 19\,150 lots, Notebook~08) est logique : sans la maison, une estimation élevée signale en partie un passage chez \textit{Christie's} ou \textit{Maghen} où le taux de vente est très fort ; à maison égale, seul demeure l'effet pur d'une estimation trop ambitieuse.}
+
+\begin{table}[htbp]
+\centering
+\caption{Synthèse du modèle en deux étapes sur les œuvres originales (modèle intrinsèque sans maison et contrôle à maison égale, Notebook 08)}
+\label{tab:hurdle_synthese}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Facteur étudié & \multicolumn{2}{c}{Étape 1 : Vente (sans maison)} & \multicolumn{2}{c}{Étape 2 : Prix à auteur égal} & \multicolumn{2}{c}{Contrôle à maison égale} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+(Réf. : Planche, encre noire) & pts de \% & $p$-value & Effet (\%) & $p$-value & Effet (\%) & $p$-value \\
+\midrule
+Surestimation relative (+1 écart-type)\textsuperscript{a} & \textbf{$-$1,4} & 0,015 & — & — & \textit{(Étape 1 : $-$6,1 pts)} & $< 0{,}001$ \\
+Couverture originale (vs Planche) & +1,4 & 0,413 & \textbf{+70,3\,\%} & $< 0{,}001$ & +50,3\,\% & $< 0{,}001$ \\
+Dessin / illustration (vs Planche) & \textbf{$-$2,8} & 0,043 & \textbf{$-$39,1\,\%} & $< 0{,}001$ & $-$34,6\,\% & $< 0{,}001$ \\
+Surface plus grande ($\approx \times 2{,}7$) & +0,1 & 0,861 & \textbf{+69,3\,\%} & $< 0{,}001$ & +51,8\,\% & $< 0{,}001$ \\
+Technique couleur (aquarelle/gouache) & \textbf{+9,0} & $< 0{,}001$ & \textbf{+61,5\,\%} & $< 0{,}001$ & +29,2\,\% & $< 0{,}001$ \\
+Œuvre signée & \textbf{+6,2} & $< 0{,}001$ & \textbf{+32,1\,\%} & $< 0{,}001$ & +19,1\,\% & 0,002 \\
+Dédicace sur l'œuvre & +4,2 & 0,057 & \textbf{$-$36,4\,\%} & $< 0{,}001$ & $-$27,2\,\% & $< 0{,}001$ \\
+Absence prolongée de l'auteur (fraîcheur) & +0,3 & 0,327 & \textbf{+3,6\,\%} & $< 0{,}001$ & +3,3\,\% & $< 0{,}001$ \\
+Notoriété de l'auteur (abonnés BDGest)\textsuperscript{b} & \textbf{+2,4} & $< 0{,}001$ & \textit{(inter : +21,2\,\%)} & $< 0{,}001$ & — & — \\
+Auteur canonique (\textit{Hall of Fame})\textsuperscript{b} & $-2{,}7$ & 0,319 & \textit{(inter : +169,0\,\%)} & $< 0{,}001$ & — & — \\
+Auteur décédé à la date de vente\textsuperscript{b} & \textbf{+7,2} & $< 0{,}001$ & \textit{(inter : +35,1\,\%)} & 0,008 & — & — \\
+\midrule
+Effectifs / Part expliquée & \multicolumn{2}{c}{20\,239 lots sains} & \multicolumn{2}{c}{20\,578 lots, 827 aut. ($R^2 = 0{,}68$)} & \multicolumn{2}{c}{20\,578 lots ($R^2 = 0{,}74$)} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+\begin{minipage}{0.96\linewidth}
+\footnotesize\textit{Lecture :} tous les modèles contrôlent l'année de vente ; erreurs-types regroupées par auteur (Notebook~08). \textsuperscript{a}Spécification complémentaire avec écart d'estimation sur 19\,150 lots. \textsuperscript{b}Pour les caractéristiques propres à l'auteur (constantes dans le temps), la colonne centrale indique l'effet estimé entre auteurs sur les 21\,628 lots vendus ($R^2 = 0{,}41$ sans maison). Sur les 7\,381 planches avec critères visuels validés ($R^2 = 0{,}77$ sans maison), les effets visuels de la section II.3 sont tous confirmés.
+\end{minipage}
+\end{table}
+
+La comparaison entre le modèle intrinsèque (sans maison, $R^2 = 67{,}8\,\%$) et le contrôle incluant les maisons ($R^2 = 73{,}8\,\%$) éclaire par ailleurs exactement le rôle institutionnel des maisons de ventes ouvert en fin de première partie, sans tomber dans l'illusion d'un effet causal. En prix médians bruts, un original se vend 67 fois plus cher chez \textit{Christie's} (8\,799\,€) que chez \textit{Vermot \& Associés} (131\,€). Lorsqu'on compare des œuvres d'un même auteur et de caractéristiques semblables, l'écart demeure de $\times 8{,}4$ chez \textit{Christie's}, $\times 6{,}9$ chez \textit{Daniel Maghen} et $\times 3{,}7$ chez \textit{Artcurial} par rapport à \textit{Vermot} ($p < 0{,}001$), et l'ajout de la maison capte 6,1 points de variance supplémentaire (et 3,0 points sur les planches avec critères visuels). Ces écarts ne signifient pas qu'un même dessin verrait son prix multiplié par huit d'une salle à l'autre : ils mesurent la puissance du double filtrage opéré par le marché — d'abord le choix des grands noms du canon, ensuite le tri qualitatif en amont des plus belles pièces d'un même artiste, amplifié par la vitrine internationale de la vente.
+
+Pour résumer clairement ce qui pèse le plus dans la valeur intrinsèque d'une œuvre, nous avons mesuré la part exacte des écarts de prix attribuable à chaque famille de critères, sans la maison de ventes (figure~\ref{fig:shapley_ml}, panneau~A, Notebook~08).\footnote{Décomposition exacte de la variance (méthode de Shapley-Owen) : elle mesure le gain d'explication apporté par chaque famille de variables quel que soit l'ordre dans lequel on l'ajoute au modèle.} La hiérarchie est limpide. Sur l'ensemble des originaux, le nom de l'auteur explique à lui seul 52,9\,\% de la variation totale des prix (et 67,1\,\% lorsque l'on se concentre sur les planches originales). Viennent ensuite la matérialité — support, surface, technique, signature et dédicace (9,6\,\% sur l'ensemble, 4,2\,\% sur les planches), puis la conjoncture annuelle (4,4\,\% et 3,4\,\%), le contenu visuel interne validé (1,4\,\% sur les planches) et la rareté dynamique (moins de 1\,\%).
+
+Un test prédictif indépendant confirme pleinement cette hiérarchie — et surtout ses limites (figure~\ref{fig:shapley_ml}, panneau~B). Lorsqu'un modèle apprend uniquement sur les ventes de 2000 à 2022 pour prédire les ventes récentes de 2023 à 2026 **sans connaître le nom de la maison de ventes** (donc sans lire indirectement le verdict préalable de l'expert), ce sont dans le même ordre la cote passée de l'auteur, la surface, le type de support et le volume d'albums qui portent la prédiction.\footnote{Algorithme d'apprentissage automatique entraîné sur 2000–2022 et testé sur 5\,191 ventes récentes de 2023–2026 (Notebook~08) : sans la maison, il explique 44\,\% des variations de prix futurs avec une erreur médiane de 75,1\,\% (contre 55\,\% et 66,8\,\% si on lui fournit le nom de la maison). Sur la prédiction du fait qu'un lot se vende ou non (7\,318 lots récents), son score de classement n'est que de 0,59 sans maison (0,64 avec maison), sur une échelle où 0,50 correspond au hasard pur et 1,00 à une prédiction parfaite.} Mais l'enseignement décisif est l'ampleur de l'incertitude qui subsiste : sans le filtre préalable de la maison, un algorithme nourri de vingt-trois ans d'historique n'explique que 44\,\% des prix futurs, se trompe en médiane de **75\,\%** sur le prix d'un original, et prédit à peine mieux que le hasard (score 0,59) le fait qu'un lot trouve preneur ou reste invendu, tant la vente dépend du prix de réserve confidentiel fixé par le vendeur.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../../figures/analyses/fig11b_decomposition_variance_et_shap_originaux.png}
+\caption{Hiérarchie des déterminants intrinsèques du prix (sans maison de ventes) : part de variation expliquée par famille de critères (panneau~A) et importance prédictive sur 2023–2026 (panneau~B)}
+\label{fig:shapley_ml}
+\end{figure}
+
+C'est précisément dans cette part non expliquée — **32\,\%** de la variation des prix sur l'ensemble des originaux et **23\,\%** sur les planches enrichies par l'image — que se lit le mieux la place irremplaçable de l'expertise humaine, résumée ainsi par Florian Bourguet : «~il y a plein de sous-paramètres […] analyser la place de l'œuvre dans l'histoire de l'auteur, et de si est-ce que c'est demandé, est-ce que ce n'est pas demandé~». En ouvrant les notices des planches qui s'éloignent le plus des prédictions du modèle intrinsèque complet (tableau~\ref{tab:residus}, Notebook~08), on constate que cet écart n'a rien d'un simple hasard statistique : il renvoie très concrètement à trois dimensions qualitatives que seul l'œil de l'expert peut juger.
+
+\begin{table}[htbp]
+\centering
+\caption{Exemples réels de planches vendues très au-dessus ou très en dessous des prédictions du modèle intrinsèque complet (auteur, année, format et critères visuels validés, Notebook 08)}
+\label{tab:residus}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Auteur \& œuvre (Maison, année) & Prix réel & Prédit & Écart & Ce que révèle la notice originale \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Ventes très supérieures au modèle (15 à 26 fois le prix attendu)}} \\
+A. Uderzo, \textit{Astérix et les Normands}, pl. 2 (Vermot, 2016) & 289\,758\,€ & 11\,238\,€ & $\times 25{,}8$ & Planche autographe âge d'or (1966) \\
+Hergé, \textit{On a marché sur la Lune}, pl. 26 (Artcurial, 2016) & 1\,509\,159\,€ & 59\,308\,€ & $\times 25{,}5$ & Scène mythique (marche lunaire, 1954) \\
+Derib, \textit{Buddy Longway : Chinook} (Millon, 2025) & 36\,000\,€ & 1\,770\,€ & $\times 20{,}3$ & Couverture du premier album (1974) \\
+Hergé, \textit{Le Sceptre d'Ottokar}, double pl. (Artcurial, 2016) & 990\,008\,€ & 60\,568\,€ & $\times 16{,}4$ & Double planche finale d'avant-guerre \\
+A. Uderzo, \textit{Les Lauriers de César}, pl. 43 (Tessier, 2025) & 332\,800\,€ & 21\,889\,€ & $\times 15{,}2$ & Grande planche autographe (1972) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Ventes très inférieures au modèle (1 à 4\,\% du prix attendu)}} \\
+Peyo (Studios), \textit{Benoît Brisefer} (Millon, 2026) & 139\,€ & 16\,450\,€ & $\times 0{,}01$ & Planche de studio signée «~Eric~» (Closter) \\
+J. Graton, \textit{Trois enfants contre...} (Artcurial, 2024) & 303\,€ & 9\,198\,€ & $\times 0{,}03$ & Court récit de jeunesse hors \textit{Michel Vaillant} \\
+A. Uderzo, \textit{Sa Majesté mon mari} (Tessier, 2005) & 275\,€ & 7\,061\,€ & $\times 0{,}04$ & Strip de presse féminine hors \textit{Astérix} \\
+A. Uderzo (Studios Idéfix), planche promo (Vermot, 2014) & 605\,€ & 13\,882\,€ & $\times 0{,}04$ & Travail de studio non autographe \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+\begin{minipage}{0.96\linewidth}
+\footnotesize\textit{Lecture :} prix marteau hors frais en euros constants 2025 comparés au prix attendu selon le modèle intrinsèque complet (sans maison de ventes) sur les 7\,381 planches enrichies ($R^2 = 0{,}77$, Notebook~08).
+\end{minipage}
+\end{table}
+
+Du côté des records qui pulvérisent les estimations statistiques — y compris hors des maisons de prestige, comme une planche d'\textit{Astérix et les Normands} adjugée 289\,758\,€ chez \textit{Vermot} ou \textit{Les Lauriers de César} à 332\,800\,€ chez \textit{Tessier \& Sarrou} —, l'écart tient d'abord au pouvoir évocateur d'une scène mythique ancrée dans la mémoire collective (la marche lunaire de Tintin, Milou et Haddock dans \textit{On a marché sur la Lune} à 1,51 million d'euros, ou la couverture fondatrice de \textit{Buddy Longway}). À l'opposé, les prix très inférieurs aux prédictions rappellent deux frontières déjà rencontrées en première partie. La première sépare la main autographe du maître du travail de studio ou d'atelier : une planche de \textit{Benoît Brisefer} issue des Studios Peyo et signée par Éric Closter s'adjuge 139\,€, et une planche promotionnelle des Studios Idéfix attribuée à l'univers d'Uderzo plafonne à 605\,€, à des années-lumière d'une planche encrée de sa main. La seconde tient à la hiérarchie interne des séries d'un même créateur : un strip d'Uderzo pour la presse féminine (\textit{Sa Majesté mon mari}, 275\,€) ou un récit de jeunesse de Jean Graton étranger à \textit{Michel Vaillant} (303\,€) ne profitent aucunement de la renommée de leur héros emblématique.
+
+\paragraph{Limites et précautions d'interprétation.}
+Plusieurs limites inhérentes aux données d'enchères invitent à interpréter ces résultats avec mesure. Premièrement, le corpus porte exclusivement sur sept maisons de ventes publiques françaises : le marché de gré à gré en galerie et les ventes organisées en Belgique restent hors champ, ce qui implique qu'une baisse de volume aux enchères peut parfois traduire un simple déplacement vers les galeries. Deuxièmement, nos estimations mesurent des associations contrôlées plutôt que des effets causaux stricts : si le retrait de la maison de ventes du modèle principal évite le biais de sélection *a posteriori*, l'absence d'observation directe du prix de réserve confidentiel, de la série standardisée et de l'état matériel précis (restaurations, jaunissement, collages) explique une part importante de l'incertitude, en particulier sur la probabilité de vente. Troisièmement, l'analyse visuelle de la section II.3 ne couvre ni \textit{Christie's} ni \textit{Coutau-Bégarie} et se limite aux six critères validés à l'audit humain (sans prétendre reconnaître automatiquement le héros d'une série) ; enfin, la multiplicité des tests menés invite à accorder un poids plus fort aux régularités très nettes ($p < 0{,}001$) qu'aux effets proches du seuil conventionnel de 5\,\%.
+
+\paragraph{Synthèse de la seconde partie.}
+Au terme de cette enquête, la tension posée en introduction entre la reproductibilité de la bande dessinée et l'unicité de la planche originale trouve une réponse nette et hiérarchisée. L'artification a bel et bien détaché durablement la cote des originaux de celle des albums imprimés, mais la valeur d'une planche ne découle jamais de sa seule unicité matérielle. Elle s'organise par strates : le nom de l'auteur fixe plus de la moitié de l'ordre de grandeur ; le support, le format, la technique couleur et la signature ajoutent un second étage matériel solide, que viennent moduler la gestion de la rareté, les successions et l'âge d'or éditorial d'une série ; enfin, pour un même dessinateur, les qualités visuelles qui rapprochent la page d'une image autonome — effacement des bulles, alliance de la couleur directe et d'une figure féminine ou glamour — attisent les enchères. Mais près d'un tiers de la valeur des originaux, ce qui sépare un travail de studio ou une série mineure d'une scène gravée dans la mémoire des lecteurs, échappe aux seuls chiffres : c'est dans cet espace irréductible que s'exerce pleinement le métier d'expert — et le tri opéré par les maisons de ventes.
+
+% ==================== FIN PARTIE II ====================
+
+\vspace{1em}
+\hrule
+\vspace{0.6em}
+
+\section*{Pistes bibliographiques indicatives (à titre de repère uniquement)}
+
+\noindent\textit{Remarque pour Clémentine :} les références d'économie de l'art ci-dessous n'ont pas été consultées directement dans le cadre de nos calculs statistiques ; elles sont consignées ici uniquement à titre d'indication si tu souhaites relier tel ou tel résultat empirique à la littérature économique lors de la reformulation finale (à vérifier avant toute citation effective dans le rapport) :
+
+\begin{itemize}
+\item \textbf{Indices de prix à caractéristiques constantes (section II.1) :} la méthode dite des «~prix hédoniques~» est classiquement rattachée à Sherwin Rosen (1974), «~Hedonic Prices and Implicit Markets~», \textit{Journal of Political Economy}, vol.~82, n\textsuperscript{o}~1, p.~34–55.
+\item \textbf{Effet du décès de l'artiste sur les prix (section II.2) :} sur le caractère non automatique de l'«~effet décès~» et son lien avec la gestion de l'offre, voir par exemple Robert B. Ekelund, Rand W. Ressler et John K. Watson (2000), «~The "Death-Effect" in Art Prices: A Demand-Side Exploration~», \textit{Journal of Cultural Economics}, vol.~24, n\textsuperscript{o}~4, p.~283–300.
+\item \textbf{Fonctionnement des enchères d'art, prix de réserve et invendus (section II.4) :} la synthèse de référence en économie des enchères d'art est Orley Ashenfelter et Kathryn Graddy (2003), «~Auctions and the Price of Art~», \textit{Journal of Economic Literature}, vol.~41, n\textsuperscript{o}~3, p.~763–786.
+\item \textbf{Lien avec la littérature déjà mobilisée en Partie I :} le passage de la section II.2 sur l'unicité matérielle face à l'abondance des planches produites par un auteur peut renvoyer directement à l'ouvrage de Jacques-Erick Piette déjà cité en première partie (en vérifiant la pagination exacte sur ton édition).
+\end{itemize}
+
+\end{document}

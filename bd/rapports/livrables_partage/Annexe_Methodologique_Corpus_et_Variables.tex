@@ -1,0 +1,362 @@
+% ==============================================================================
+% Projet BD — Annexe Méthodologique : Constitution du Corpus, Audits Qualité
+% et Dictionnaire Exhaustif des Variables (Master v2 + Extension Vision)
+%
+% Document LaTeX autonome compilable (pdflatex) ET directement intégrable
+% dans le manuscrit complet (entre les balises DEBUT / FIN ANNEXE).
+%
+% Aligné sur la charte graphique sobre de la Partie I et de la Partie II
+% (Latin Modern, booktabs, longtable, numérotation A.1..A.6, Tables A.1..A.5).
+% ==============================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[french]{babel}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareUnicodeCharacter{20AC}{\mbox{\texteuro}}
+\emergencystretch=1.8em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+% Numérotation dédiée à l'Annexe (A.1..A.6, Table A.1..A.5, Figure A.1)
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{A.\arabic{subsection}}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+
+\captionsetup{
+  font=small,
+  labelfont=sc,
+  labelsep=endash,
+  justification=centering
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.2em}
+\linespread{1.12}
+
+\title{\vspace{-1.2cm}\normalsize Projet BD\\[0.3em]
+\Large\bfseries Annexe méthodologique — Constitution du corpus, audits qualité et dictionnaire des variables\\[0.2em]
+\normalsize\normalfont Base unifiée Master v2 (104\,564 lots, 289 vacations, 2000–2026) et extension Vision}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+% ==================== DEBUT ANNEXE (POUR \input) ====================
+
+\section*{Annexe méthodologique : constitution, validation et dictionnaire du corpus empirique}
+\setcounter{section}{1}
+\setcounter{subsection}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+Cette annexe documente de manière autonome et reproductible la chaîne complète de construction de la base empirique mobilisée dans l'article (fichier \texttt{bd\_master\_standardise.parquet}, version consolidée Master v2 : 104\,564 lots, 62 variables) ainsi que de son extension par vision par ordinateur (\texttt{planches\_vision\_features.parquet}, 15\,044 planches traitées, 11\,027 planches propres certifiées). Elle détaille successivement le périmètre et la collecte maison par maison (A.1), les règles d'observabilité des invendus et de déflation monétaire (A.2), les enrichissements externes et audits qualité manuels (A.3), le protocole de vision par ordinateur et son audit humain en aveugle (A.4), les spécifications économétriques formelles (A.5), le dictionnaire exhaustif des 62 variables du corpus Master (A.6) et l'architecture de reproductibilité du dépôt (A.7).
+
+% ------------------------------------------------------------------------------
+\subsection{Périmètre, stratification des sept maisons et composition consolidée}
+
+Il n'existe aucune base publique unifiée recensant conjointement les lots vendus et les lots invendus des ventes aux enchères de bande dessinée en France. Notre collecte repose sur une stratification institutionnelle couvrant les trois strates du marché parisien spécialisé, corroborée par l'entretien mené avec l'expert Florian Bourguet : deux maisons internationales de prestige (\textit{Artcurial} et \textit{Christie's Paris}), un opérateur galeriste-commissaire-priseur (\textit{Daniel Maghen Enchères}) et quatre maisons spécialisées de l'Hôtel Drouot (\textit{Tessier \& Sarrou}, \textit{Vermot \& Associés}, \textit{Coutau-Bégarie} et \textit{Millon}). Le champ couvre strictement les ventes publiques françaises spécialisées (2000–2026) et exclut les ventes de gré à gré en galerie, les ventes organisées en Belgique et les ventes généralistes de province sans département dédié.
+
+\begin{table}[htbp]
+\centering
+\caption{Récapitulatif des sept maisons de ventes collectées (corpus unifié Master v2, 2000–2026)}
+\label{tab:annexe_maisons}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Maison de ventes & Vac. & Période & Lots & Vendus & Invendus & Élig. É1 & Convention publiée \& frais acheteur \\
+\midrule
+Tessier \& Sarrou & 87 & 2000–2026 & 34\,488 & 27\,656 & 6\,737 & 99,7\,\% & Mixte HT/TTC selon vente (+28,0\,\% CGV) \\
+Vermot \& Associés & 56 & 2013–2026 & 30\,484 & 12\,456 & 9\,275 & 67,6\,\% & Marteau HT (+26 à 28\,\% TTC, CGV) \\
+Artcurial & 80 & 2003–2026 & 20\,421 & 20\,303 & 118 & 0,0\,\% & HT \& TTC natifs (méd. 25,2\,\%, API) \\
+Coutau-Bégarie & 36 & 2009–2026 & 13\,332 & 8\,821 & 4\,007 & 96,2\,\% & Marteau HT (+28,0\,\% TTC, CGV Drouot) \\
+Millon & 9 & 2024–2026 & 2\,371 & 1\,650 & 721 & 100,0\,\% & Marteau HT (+26,5\,\% TTC, CGV Millon) \\
+Daniel Maghen Enchères & 11 & 2019–2025 & 1\,830 & 1\,532 & 298 & 100,0\,\% & TTC frais inclus (+27,6\,\% : 23\,\% HT + TVA) \\
+Christie's Paris & 10 & 2014–2024 & 1\,638 & 1\,440 & 198 & 100,0\,\%\textsuperscript{a} & TTC frais inclus (+25,0\,\%, tranche $\le 100$\,k€) \\
+\midrule
+\textbf{Ensemble du corpus} & \textbf{289} & \textbf{2000–2026} & \textbf{104\,564} & \textbf{73\,858} & \textbf{21\,354} & \textbf{70,4\,\%} & \textbf{100\,\% harmonisés en Marteau HT (€ 2025)} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+\begin{minipage}{0.96\linewidth}
+\footnotesize\textit{Lecture :} les 9\,352 lots sans statut vendu/invendu (104\,564 $-$ 73\,858 $-$ 21\,354) correspondent aux vacations dont les résultats n'ont pas été publiés en ligne (principalement 14 anciennes ventes \textit{Vermot} et 2 ventes \textit{Coutau-Bégarie}, reclassées en \texttt{non\_publie}). \textsuperscript{a}Quatre vacations anciennes de \textit{Christie's} (2014–2020) affichant exactement 100\,\% de vendus sont écartées par précaution des classements de taux de vente par vacation.
+\end{minipage}
+\end{table}
+
+Chaque source brute (de 23 à 50 colonnes hétérogènes) a fait l'objet d'un parseur déterministe et de correctifs spécifiques documentés :
+\begin{itemize}
+\item \textbf{Harmonisation tarifaire HT/TTC :} les résultats publiés frais compris (\textit{Christie's} et \textit{Daniel Maghen}) ont été rétro-calculés en prix marteau hors frais ($\div 1{,}25$ et $\div 1{,}276$), validation confirmée par le retour systématique sur des paliers d'enchères ronds exacts. Un contrôle croisé exhaustif entre \textit{Christie's Paris} (2014–2024) et \textit{Daniel Maghen Enchères} (2019–2025) atteste \textbf{0 date commune et 0 doublon de lot}.
+\item \textbf{Artcurial (API publique) :} récupération directe des prix HT et TTC natifs ; remplacement par valeurs manquantes de 841 estimations codées à 0\,€ ou 1\,€ ; exclusion intégrale de l'Étape 1 (invendus purgés du site après vente, taux apparent artificiel de 99,4\,\%).
+\item \textbf{Tessier \& Sarrou :} reconstitution de 26 ans d'archives via l'index chronologique annuel ; détection automatique vente par vente des résultats avec frais (+28\,\%) ou sans frais ; repérage des estimations ponctuelles (estimation basse égale à l'estimation haute sur 64,5\,\% des lots de la maison) via la variable booléenne \texttt{est\_estimation\_ponctuelle}.
+\item \textbf{Vermot \& Associés et Coutau-Bégarie :} reclassement en \texttt{non\_publie} des 14 vacations \textit{Vermot} sans résultats publiés (8\,753 lots, qui abaissaient artificiellement le taux de vente brut à 40,9\,\% contre 55,0\,\% réels sur lots sains) et de 4 ventes online Covid aux invendus masqués ; réaffectation propre des prix marteau HT de \textit{Coutau-Bégarie} initialement rangés en colonne TTC.
+\item \textbf{Millon :} bien que la grille publique masque visuellement les lots invendus, l'inspection du code HTML de navigation par lot a permis de reconstituer la liste exhaustive des identifiants par vacation et de récupérer 100\,\% des 721 invendus (archives publiques disponibles sur 2024–2026).
+\end{itemize}
+
+Après audit post-entretien sur la catégorie des reproductions et fac-similés (section A.3), la composition définitive du corpus Master v2 — qui actualise la table~1 de la première partie — se répartit selon trois périmètres analytiques hermétiques résumés dans le tableau~\ref{tab:annexe_compo} : les œuvres originales (cœur de l'article), les albums imprimés (contraste macroéconomique) et le para-BD / multiples (écarté des classements d'auteurs afin d'éviter le biais des figurines \textit{Pixi/Moulinsart}, où le Top 5 \textit{Vermot} tous lots confondus ne comporte que 2,2\,\% d'originaux contre 88,5\,\% pour \textit{Greg}, $\chi^2 = 2\,870{,}0$, $p < 10^{-300}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Composition descriptive consolidée du corpus Master v2 (après audit post-entretien, $N = 104\,564$)}
+\label{tab:annexe_compo}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Nature du lot (\texttt{nature\_lot}) & Effectif & Part (\%) & Périmètre analytique \\
+\midrule
+Planches originales & 17\,533 & 16,8\,\% & Œuvre originale (\texttt{est\_oeuvre\_originale = True}) \\
+Dessins et illustrations & 14\,189 & 13,6\,\% & Œuvre originale (\texttt{est\_oeuvre\_originale = True}) \\
+Couvertures originales et projets & 3\,069 & 2,9\,\% & Œuvre originale (\texttt{est\_oeuvre\_originale = True}) \\
+\textit{Sous-total Œuvres originales} & \textit{34\,791} & \textit{33,3\,\%} & \textit{Cœur analytique de l'étude (Partie II)} \\
+\midrule
+Albums imprimés & 33\,643 & 32,2\,\% & Marché bibliophilique (contraste macro II.1) \\
+Estampes et sérigraphies & 9\,570 & 9,2\,\% & Multiples numérotés / signés \\
+Objets en trois dimensions (Para-BD) & 6\,609 & 6,3\,\% & Figurines et dérivés (exclus des cotes auteurs) \\
+Lots groupés & 2\,213 & 2,1\,\% & Ensembles d'albums ou de documents \\
+Périodiques et revues & 1\,519 & 1,5\,\% & Presse illustrée et fascicules \\
+Reproductions et fac-similés & 720 & 0,7\,\% & Ramené de 1\,974 à 720 après audit (section A.3) \\
+Autres ou non déterminés & 15\,499 & 14,8\,\% & Catégorie résiduelle hétérogène \\
+\midrule
+\textbf{Ensemble du corpus} & \textbf{104\,564} & \textbf{100,0\,\%} & \textbf{289 vacations, 7 maisons (2000–2026)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\subsection{Observabilité des invendus (\texttt{eligible\_hurdle\_stage1}) et déflation IPC 2025}
+
+Deux garanties méthodologiques conditionnent la validité économétrique des estimations de la partie II :
+\begin{enumerate}
+\item \textbf{Filtre anti-biais de survie web (\texttt{eligible\_hurdle\_stage1}) :} dans un modèle en deux étapes (\textit{Hurdle}), l'Étape 1 estime la probabilité qu'un lot soit vendu ($\text{est\_vendu} \in \{0, 1\}$), tandis que l'Étape 2 estime le niveau du prix conditionnellement à la vente. Inclure dans l'Étape 1 une maison qui supprime ses invendus en ligne (\textit{Artcurial}) ou une vacation sans résultats publiés fausserait mécaniquement les taux de vente et les effets marginaux. Le booléen \texttt{eligible\_hurdle\_stage1} isole strictement les \textbf{73\,666 lots sains (70,4\,\%)} issus de vacations publiant exhaustivement vendus et invendus (dont 23\,216 œuvres originales). Les 30\,898 lots écartés de l'Étape 1 — en particulier les 20\,303 adjudications d'\textit{Artcurial} — demeurent intégralement exploitables pour l'Étape 2 sur les prix.
+\item \textbf{Déflation monétaire en euros constants 2025 (IPC INSEE officiel) :} l'inflation cumulée en France entre 2005 et 2025 atteint $+37{,}6\,\%$ (dont $+13{,}6\,\%$ entre 2021 et 2025). Afin d'éliminer toute illusion nominale, tous les prix marteau hors frais et estimations moyennes sont convertis en pouvoir d'achat de 2025 à l'aide des moyennes annuelles officielles de l'indice des prix à la consommation français (INSEE, ensemble des ménages, France entière, base 100 en 2015 : de 79,90 en 2000 et 93,21 en 2008 à 100,00 en 2015, 112,01 en 2022 et 120,95 en 2025 ; valeur provisoire de 122,00 pour l'année 2026 en cours) :
+\[
+\text{Prix réel}_{2025, i} = \text{Prix HT}_{t, i} \times \frac{\text{IPC}_{2025}}{\text{IPC}_t}.
+\]
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+\subsection{Enrichissements externes, audits qualité manuels et nettoyage post-entretien}
+
+Trois enrichissements majeurs ont été construits de manière déterministe et chacun a été soumis à un contrôle qualité manuel indépendant :
+
+\begin{itemize}
+\item \textbf{Résolution d'entités auteurs via le référentiel Bédéthèque (v2, 53\,346 auteurs) :} face aux variantes orthographiques, pseudonymes et champs pollués par les titres, un algorithme déterministe en cinq couches (normalisation, priorité au dessinateur en cas de co-auteurs, découpage des titres collés, repli sur \texttt{titre\_brut}, attribution des séries strictement mono-auteur) a porté le taux de rattachement de 62,2\,\% à \textbf{74,3\,\%} sur l'ensemble du corpus (77\,743 lots, $+12\,660$ lots nets), de 77,8\,\% à \textbf{88,6\,\% sur les œuvres originales} (30\,817 / 34\,791) et à \textbf{92,2\,\% sur les planches originales}. Les 10 variables Bédéthèque ont été synchronisées sur 100\,\% des lots appariés et la colonne \texttt{auteur\_decede\_au\_moment\_vente} étendue de 24\,277 à 77\,905 lots (en codant explicitement \texttt{0} pour les auteurs vivants). Un contrôle manuel sur 50 lots nouvellement appariés (25 originaux et 25 autres lots) atteint \textbf{98,0\,\% de précision (49/50)} après correction de deux faux positifs systématiques (\textit{Quick et Flupke} réattribué à Hergé ; \textit{Luce ANDRÉ} corrigé).
+\item \textbf{Audit post-entretien de \texttt{reproduction\_ou\_facsimile} :} déclenché par l'observation de Florian Bourguet sur un prix moyen anormalement élevé (3\,263\,€), l'audit lexical des 1\,974 lots initiaux a révélé que les mentions «~d'après~» (47,6\,\%) et «~hommage~» (33,7\,\%) y avaient aspiré des dessins originaux exécutés à la main. Une reclassification stricte a ramené la catégorie à \textbf{720 lots} (prix moyen ramené à 1\,157\,€, Mann-Whitney $p = 4{,}01 \times 10^{-7}$ ; baisse de $-80{,}2\,\%$ chez \textit{Vermot}, $\chi^2 = 62{,}22$, $p = 3{,}07 \times 10^{-15}$) et restitué \textbf{1\,100 œuvres originales} ($+934$ dessins, $+142$ planches, $+24$ couvertures, dont la technique principale a également été ré-extraite pour éliminer la mention résiduelle \texttt{imprime}, portant l'encre de Chine à 85,4\,\% et l'aquarelle/gouache à 3,5\,\% des originaux).
+\item \textbf{Extraction déterministe du numéro de tome (\texttt{numero\_tome}) :} une architecture en deux couches sans recours à un modèle génératif — (1) expression régulière stricte excluant les lots groupés et tirages de tête, complétée par (2) un dictionnaire bibliographique vérifié de 22 séries classiques franco-belges excluant les séries dérivées (\textit{Les Mondes de Thorgal}, etc.) — annote \textbf{16\,458 lots} (soit, hors lots explicitement multi-tomes, 41,2\,\% des albums unitaires, 25,1\,\% des planches originales et 29,1\,\% des couvertures ; ou respectivement 31,2\,\%, 24,1\,\% et 28,3\,\% sur l'effectif brut incluant les lots multi-tomes). L'audit stratifié indépendant final sur 50 lots (\texttt{random\_state = 2026}, 25 Regex + 25 Dictionnaire) obtient \textbf{47/50 (94,0\,\% ; IC 95\,\% Wilson $[83{,}8\,\% ; 97{,}9\,\%]$)}, dont \textbf{25/25 (100,0\,\%)} sur la couche Regex et 22/25 (88,0\,\%) sur le dictionnaire, soit une précision pondérée estimée à \textbf{98,4\,\% sur les planches originales}.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\subsection{Extension Vision par ordinateur (\texttt{Qwen2.5-VL-3B}) et audit humain en aveugle}
+
+L'extraction visuelle de 15 descripteurs structurés sur les planches originales a été exécutée sur GPU Colab à l'aide du modèle open-source \texttt{Qwen2.5-VL-3B-Instruct} (15\,044 planches traitées, 13\,960 statuts \texttt{ok}). Un annotateur humain a ensuite codé \textbf{50 planches stratifiées en mode strictement aveugle} (sans accès aux prédictions de l'IA, fichier \texttt{validation\_humaine\_gold\_standard.csv}).
+
+Cet audit a permis de détecter immédiatement un défaut technique systématique sur \textit{Coutau-Bégarie} : 100\,\% des 2\,933 planches de cette maison contenaient deux URL d'images concaténées par un séparateur vertical (\texttt{|}), conduisant le modèle à inférer une image d'erreur identique (bloquée à une case et en crayonné). Leur exclusion rigoureuse délimite un \textbf{corpus certifié de 11\,027 planches propres} sur cinq maisons (\textit{Artcurial} 3\,670, \textit{Tessier \& Sarrou} 3\,281, \textit{Vermot \& Associés} 2\,528, \textit{Daniel Maghen} 952, \textit{Millon} 596 ; \textit{Christie's} ne fournissant pas d'URL image dans son API). Les 36 planches propres auditées en aveugle établissent les métriques de fiabilité synthétisées dans le tableau~\ref{tab:annexe_vision} et la figure~\ref{fig:annexe_audit_ia}, et valident l'exclusion formelle de trois artefacts mal calibrés du modèle 3B (\texttt{is\_planche\_tableau} à $\kappa = 0{,}015$, \texttt{has\_large\_panel} à 0,1\,\% de positifs et \texttt{has\_female\_character} saturé à 95,4\,\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Bilan complet de l'audit humain en aveugle contre \texttt{Qwen2.5-VL-3B} ($N = 36$ planches propres hors bug URL \textit{Coutau-Bégarie})}
+\label{tab:annexe_vision}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Variable visuelle auditée & Accord brut & $\kappa$ / $\rho$ & F1 (H / IA) & $p$-value exacte & Diagnostic retenu \\
+\midrule
+Femme au 1\textsuperscript{er} plan (\texttt{female\_is\_prominent}) & 88,9\,\% & $\kappa = +0{,}774$ & 0,905 (19/23) & $1{,}03\times 10^{-6}$ & Substantiel à excellent \\
+Couleur directe (\texttt{is\_color}) & 91,7\,\% & $\kappa = +0{,}722$ & 0,769 (5/8) & 0,00015 & Substantiel \\
+Nombre de cases (\texttt{num\_panels}) & MAE = 1,97 & $\rho = +0{,}834$ & Biais $-1{,}58$ & $2{,}61\times 10^{-10}$ & Très fort (classement fiable) \\
+Bulles de texte (\texttt{has\_speech\_bubbles}) & 86,1\,\% & $\kappa = +0{,}591$ & 0,912 (31/26) & 0,00067 & Modéré à substantiel \\
+Glamour / pin-up (\texttt{is\_glamour\_or\_pinup}) & 75,0\,\% & $\kappa = +0{,}453$ & 0,640 (14/11) & 0,0097 & Modéré (critère subjectif) \\
+Décor riche (\texttt{has\_rich\_decor}) & 58,3\,\% & $\kappa = +0{,}106$ & 0,694 (20/29) & 0,675 (ns) & Non validé (écarté des conclusions) \\
+Crayonné / esquisse (\texttt{is\_sketch}) & 91,7\,\% & \textit{(n trop faible)} & — (1/2) & 1,000 & Accord élevé, peu de positifs \\
+Score de réalisme (1–5, $N=50$) & $\pm 1$ pt : 78\,\% & $\rho = +0{,}300$ & 92,9\,\% note 3 & 0,0343 & Faible variance (prudence) \\
+\midrule
+\textit{Artefact écarté :} \texttt{is\_planche\_tableau} & 16,7\,\% & $\kappa = +0{,}015$ & 0,154 & 1,000 (ns) & Hors-service (exclu) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../../figures/analyses/fig09d_audit_humain_vs_ia.png}
+\caption{Validation humaine en aveugle de l'extraction visuelle (\texttt{Qwen2.5-VL-3B}, $N = 36$ planches propres) : Kappa de Cohen sur variables binaires et corrélation de Spearman sur le nombre de cases}
+\label{fig:annexe_audit_ia}
+\end{figure}
+
+L'extraction structurée au format JSON (température nulle, schéma strictement contraint) produit 15 variables visuelles par planche (complétées par \texttt{lot\_uid}, \texttt{url\_image} et \texttt{status}), qui se répartissent strictement en quatre statuts après l'audit humain sur 9 variables :
+\begin{itemize}
+\item \textbf{Variables auditées et validées, retenues dans les régressions principales (6 variables) :} comptage de cases (\texttt{num\_panels}), présence de bulles (\texttt{has\_speech\_bubbles}), couleur directe (\texttt{is\_color}), personnage féminin au premier plan (\texttt{female\_is\_prominent}), registre glamour/pin-up (\texttt{is\_glamour\_or\_pinup}) et crayonné ou esquisse (\texttt{is\_sketch\_or\_unfinished}).
+\item \textbf{Variable auditée à faible variance, non intégrée au modèle principal (1 variable) :} score de réalisme graphique de 1 à 5 (\texttt{style\_realisme\_score}, 92,9\,\% classés en note 3).
+\item \textbf{Variables complémentaires extraites par le modèle mais non auditées à la main (4 variables, écartées des conclusions validées) :} nombre continu de bulles (\texttt{num\_bubbles}, utilisé uniquement en test secondaire), gros plan du héros (\texttt{has\_main\_hero\_closeup}, non identifiable de façon certifiée sans connaissance des séries), planche d'ouverture (\texttt{is\_opening\_plate\_or\_title}) et gag autonome en une planche (\texttt{is\_standalone\_gag}).
+\item \textbf{Variables écartées comme artefacts après audit humain (4 variables) :} \texttt{is\_planche\_tableau} ($\kappa = 0{,}015$, saturé à 92,4\,\%), \texttt{has\_large\_panel} (0,1\,\% de positifs), \texttt{has\_female\_character} (saturé à 95,4\,\%) et \texttt{has\_rich\_decor} ($\kappa = 0{,}106$, $p = 0{,}675$, non validé face à l'annotateur humain).
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\subsection{Spécifications économétriques formelles}
+
+Afin de préserver la lisibilité de la partie~II tout en garantissant la transparence analytique, nous consignons ci-dessous les trois spécifications économétriques principales estimées (toutes avec erreurs-types regroupées par auteur \texttt{auteur\_canonique} et prix en euros constants 2025). Pour éviter le biais de sélection \textit{a posteriori} lié au choix de la maison de ventes (\textit{bad control}), les modèles explicatifs de la valeur intrinsèque (sections II.3 et II.4) excluent la maison en spécification principale et l'ajoutent uniquement en test de robustesse à maison égale ; la maison est en revanche conservée dans l'indice temporel (section II.1) pour neutraliser l'arrivée échelonnée des archives entre 2000 et 2024 :
+
+\begin{enumerate}
+\item \textbf{Indices hédoniques réels (section II.1, base 100 en 2008, Notebook 03) :}
+\[
+\ln P_{i} = \alpha_{a(i)} + \delta_{m(i)} + \gamma_{\text{nature}(i)} + \sum_{t=2005}^{2025} \tau_t\,\mathbf{1}[\text{Année}_i = t] + \varepsilon_i, \qquad I_t = 100 \times \exp(\hat{\tau}_t - \hat{\tau}_{2008}).
+\]
+\item \textbf{Étape 1 du modèle \textit{Hurdle} — Probabilité de vente (Probit sur \texttt{eligible\_hurdle\_stage1}, section II.4, Notebook 08) :}
+\[
+\Pr(\text{Vendu}_i = 1 \mid X_i) = \Phi\!\left(\beta_0 + X_i'\beta + Z_{a(i)}'\theta + \tau_{t(i)} + \lambda\,\text{SurEst}_i\right),
+\]
+où $X_i$ regroupe les attributs matériels et de rareté (support, $\ln(\text{surface})$, technique couleur, signature, dédicace, fraîcheur d'apparition), $Z_{a(i)}$ la notoriété Bédéthèque, et $\text{SurEst}_i = \ln(\text{Est.\,Basse}_i) - \widehat{\ln E}_i$ le résidu de surestimation orthogonalisé (estimé sans maison en principal, puis contrôlé avec effets fixes maison $\delta_{m(i)}$ en robustesse).
+\item \textbf{Étape 2 du modèle \textit{Hurdle} — Prix d'adjudication intra-auteur (MCO à effets fixes auteur, sections II.3 et II.4, Notebooks 06 et 08) :}
+\[
+\ln P_{i} = \alpha_{a(i)} + X_i'\gamma + V_i'\psi + \tau_{t(i)} + u_i,
+\]
+où $\alpha_{a(i)}$ absorbe toute caractéristique fixe de l'auteur et $V_i$ désigne le vecteur des six critères visuels validés sur l'échantillon des planches originales (avec l'interaction $\text{is\_color}_i \times \text{is\_glamour\_or\_pinup}_i$). La spécification de robustesse ajoute les indicatrices de maison $\delta_{m(i)}$ (et un second test écarte \textit{Artcurial} pour répliquer exactement le périmètre à six maisons de l'étape~1). Les effets en pourcentage reportés dans les tableaux correspondent à la transformation exacte $(\exp(\hat{\gamma}_k) - 1) \times 100$.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+\subsection{Dictionnaire exhaustif des 62 variables du corpus Master (\texttt{bd\_master\_standardise.parquet})}
+
+Le tableau~\ref{tab:annexe_dico62} recense l'intégralité des \textbf{62 variables} du fichier de production Master v2, regroupées par bloc thématique et numérotées de 1 à 62, avec leur type exact, leur taux de remplissage mesuré sur les 104\,564 lots et leur rôle analytique ou exemple concret.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rllr>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\caption{Dictionnaire exhaustif des 62 variables du corpus Master v2 ($N = 104\,564$ lots)}\label{tab:annexe_dico62}\\
+\toprule
+\# & Nom de la variable & Type & Rempl. & Définition, modalités ou exemple \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\footnotesize\textit{Suite du tableau~\ref{tab:annexe_dico62} — Dictionnaire exhaustif des 62 variables du corpus Master v2}}\\
+\toprule
+\# & Nom de la variable & Type & Rempl. & Définition, modalités ou exemple \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r@{}}{\footnotesize\textit{Suite page suivante}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{5}{@{}l}{\textit{Bloc 1 — Identifiants, vacation et traçabilité web (9 variables)}} \\
+1 & \texttt{lot\_uid} & str & 100,0\,\% & Clé primaire unique (0 doublon), ex. \texttt{artcurial\_1009\_...} \\
+2 & \texttt{maison} & str & 100,0\,\% & Maison de ventes (7 modalités standardisées) \\
+3 & \texttt{vente\_id} & str & 100,0\,\% & Identifiant unique de la vacation (289 vacations) \\
+4 & \texttt{vente\_titre} & str & 100,0\,\% & Intitulé de la vacation, ex. «~Bandes dessinées~» \\
+5 & \texttt{vente\_date\_iso} & str & 100,0\,\% & Date ISO de la vacation (\texttt{AAAA-MM-JJ}) \\
+6 & \texttt{vente\_annee} & int64 & 100,0\,\% & Année civile de la vacation (2000 à 2026) \\
+7 & \texttt{vente\_lieu} & str & 100,0\,\% & Lieu de la vente (principalement Paris / Drouot) \\
+8 & \texttt{lot\_numero} & float64 & 99,9\,\% & Numéro d'ordre du lot dans le catalogue de la vacation \\
+9 & \texttt{url\_lot} & str & 100,0\,\% & Lien URL direct vers la notice en ligne d'origine \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Bloc 2 — Textes bruts de catalogue et dates d'auteurs (6 variables)}} \\
+10 & \texttt{auteur\_brut} & str & 97,8\,\% & Nom d'auteur tel que saisi dans la notice source \\
+11 & \texttt{auteur\_dates} & str & 2,6\,\% & Mention brute des dates d'auteur dans les notices \\
+12 & \texttt{auteur\_annee\_naissance} & float64 & 73,8\,\% & Année de naissance consolidée (notice + Bédéthèque) \\
+13 & \texttt{auteur\_annee\_deces} & float64 & 48,1\,\% & Année de décès consolidée (si auteur décédé) \\
+14 & \texttt{titre\_brut} & str & 99,7\,\% & Titre du lot extrait de la notice originale \\
+15 & \texttt{description\_propre} & str & 99,7\,\% & Texte complet nettoyé de la notice (support des regex) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Bloc 3 — Prix, frais acheteur, estimations et déflation IPC 2025 (13 variables)}} \\
+16 & \texttt{vente\_sans\_reserve} & int64 & 100,0\,\% & Indicateur (0/1) de lot signalé sans prix de réserve \\
+17 & \texttt{estimation\_basse} & float64 & 95,3\,\% & Estimation basse de catalogue en euros courants \\
+18 & \texttt{estimation\_haute} & float64 & 95,3\,\% & Estimation haute de catalogue en euros courants \\
+19 & \texttt{prix\_hors\_frais} & float64 & 70,6\,\% & Prix marteau hors frais acheteur (euros courants) \\
+20 & \texttt{prix\_avec\_frais} & float64 & 70,6\,\% & Prix TTC frais acheteur inclus (euros courants) \\
+21 & \texttt{taux\_frais} & float64 & 99,9\,\% & Taux de frais acheteur appliqué (CGV ou ratio API) \\
+22 & \texttt{devise} & str & 100,0\,\% & Devise de l'adjudication (\texttt{EUR}) \\
+23 & \texttt{est\_estimation\_ponctuelle} & bool & 100,0\,\% & Vrai si estimation basse égale estimation haute \\
+24 & \texttt{estimation\_moyenne} & float64 & 95,3\,\% & Moyenne arithmétique des estimations basse et haute \\
+25 & \texttt{estimation\_spread\_relatif} & float64 & 100,0\,\% & Écart relatif $(\text{haute}-\text{basse})/\text{moyenne}$ \\
+26 & \texttt{ipc\_france\_base2015} & float64 & 100,0\,\% & Indice annuel des prix à la consommation INSEE (base 2015) \\
+27 & \texttt{prix\_reel\_2025} & float64 & 70,6\,\% & Prix marteau HT déflaté en euros constants 2025 \\
+28 & \texttt{estimation\_reelle\_2025} & float64 & 95,3\,\% & Estimation moyenne déflatée en euros constants 2025 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Bloc 4 — Observabilité web, statut d'adjudication et filtre Hurdle (5 variables)}} \\
+29 & \texttt{statut} & str & 100,0\,\% & Statut standardisé (\texttt{vendu}, \texttt{invendu}, \texttt{non\_publie}) \\
+30 & \texttt{est\_vendu} & float64 & 91,1\,\% & Variable binaire Étape 1 (1 = vendu, 0 = invendu, NaN = non pub.) \\
+31 & \texttt{unsold\_observable\_in\_sale} & bool & 100,0\,\% & Vrai si la vacation publie bien les invendus \\
+32 & \texttt{statut\_vente} & str & 100,0\,\% & Régime d'archivage de la vente (ex. \texttt{complet}, \texttt{seuls\_vendus}) \\
+33 & \texttt{eligible\_hurdle\_stage1} & bool & 100,0\,\% & Filtre strict Étape 1 (73\,666 lots sains = 70,4\,\%) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Bloc 5 — Propriétés matérielles, typologie et numéro de tome (14 variables)}} \\
+34 & \texttt{hauteur\_cm} & float64 & 44,2\,\% & Plus grande dimension physique en cm (91,2\,\% sur originaux) \\
+35 & \texttt{largeur\_cm} & float64 & 44,2\,\% & Plus petite dimension physique en cm \\
+36 & \texttt{signe} & bool & 100,0\,\% & Présence d'une signature mentionnée dans la notice \\
+37 & \texttt{dedicace} & bool & 100,0\,\% & Présence d'une dédicace mentionnée dans la notice \\
+38 & \texttt{surface\_cm2} & float64 & 44,2\,\% & Surface calculée $\text{hauteur\_cm} \times \text{largeur\_cm}$ \\
+39 & \texttt{nature\_lot} & str & 100,0\,\% & Typologie en 10 catégories (tableau~\ref{tab:annexe_compo}) \\
+40 & \texttt{technique\_principale} & str & 100,0\,\% & Technique dominante (\texttt{encre\_de\_chine}, \texttt{mine\_de\_plomb}, \texttt{aquarelle}...) \\
+41 & \texttt{support} & str & 100,0\,\% & Support matériel (\texttt{papier}, \texttt{carton}, \texttt{calque}...) \\
+42 & \texttt{est\_oeuvre\_originale} & bool & 100,0\,\% & Vrai pour planches, couvertures et dessins originaux (34\,791) \\
+43 & \texttt{surface\_hors\_norme} & bool & 100,0\,\% & Drapeau anti-aberration ($< 50\,\text{cm}^2$ ou $> 15\,000\,\text{cm}^2$) \\
+44 & \texttt{numero\_tome} & float64 & 15,7\,\% & Numéro exact du tome dans la série (16\,458 lots annotés) \\
+45 & \texttt{source\_tome} & string & 100,0\,\% & Origine de l'annotation (\texttt{regex}, \texttt{dictionnaire}, \texttt{hors\_perimetre}) \\
+46 & \texttt{est\_tome\_1} & bool & 100,0\,\% & Indicateur de premier tome fondateur (\texttt{numero\_tome == 1}) \\
+47 & \texttt{tranche\_tome} & string & 100,0\,\% & Tranche analytique (\texttt{T1}, \texttt{T2-3}, \texttt{T4-10}, \texttt{T11-20}, \texttt{T21+}) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Bloc 6 — Résolution d'entités auteurs et métadonnées Bédéthèque v2 (15 variables)}} \\
+48 & \texttt{auteur\_norm} & str & 100,0\,\% & Chaîne d'auteur normalisée (majuscules, sans accents) \\
+49 & \texttt{auteur\_court\_norm} & str & 100,0\,\% & Clé courte normalisée (nom de famille / pseudonyme) \\
+50 & \texttt{auteur\_valide\_bedetheque} & bool & 100,0\,\% & Vrai si apparié au référentiel Bédéthèque (74,3\,\% ; 88,6\,\% orig.) \\
+51 & \texttt{id\_auteur\_bedetheque} & float64 & 74,3\,\% & Identifiant numérique Bédéthèque brut \\
+52 & \texttt{auteur\_pays} & str & 74,0\,\% & Pays d'origine de l'auteur (ex. \texttt{BELGIQUE}, \texttt{FRANCE}) \\
+53 & \texttt{auteur\_est\_decede\_global} & object & 74,3\,\% & Statut décès de l'auteur à la date de constitution de la base \\
+54 & \texttt{auteur\_is\_dessinateur} & object & 74,3\,\% & Indicateur de rôle dessinateur dans Bédéthèque \\
+55 & \texttt{auteur\_is\_scenariste} & object & 74,3\,\% & Indicateur de rôle scénariste dans Bédéthèque \\
+56 & \texttt{auteur\_is\_hall\_of\_fame} & object & 74,3\,\% & Appartenance au \textit{Hall of Fame} BDGest (notoriété canonique) \\
+57 & \texttt{auteur\_nb\_albums\_collectionnes} & float64 & 74,3\,\% & Volume d'albums de l'auteur détenus par les membres BDGest \\
+58 & \texttt{auteur\_nb\_abonnes\_bdgest} & float64 & 74,3\,\% & Nombre d'abonnés suivant l'auteur sur BDGest \\
+59 & \texttt{auteur\_decede\_au\_moment\_vente} & float64 & 74,5\,\% & Statut décès exact à la date de la vacation (1 = décédé, 0 = vivant) \\
+60 & \texttt{id\_auteur\_canonique} & float64 & 74,3\,\% & Identifiant canonique unifié après résolution v2 \\
+61 & \texttt{auteur\_canonique} & str & 100,0\,\% & Nom canonique unifié utilisé pour les effets fixes auteur \\
+62 & \texttt{createur\_personne\_physique} & str & 100,0\,\% & Personne physique regroupant nom civil et pseudonyme \\
+\end{longtable}
+\endgroup
+
+% ------------------------------------------------------------------------------
+\subsection{Reproductibilité et correspondance entre notebooks et sections de l'article}
+
+L'ensemble de la chaîne analytique est organisé dans un dépôt reproductible utilisant exclusivement des chemins relatifs (\texttt{../../data/03\_processed/}). Les neuf notebooks d'analyse situés dans \texttt{notebooks/02\_analyses/} ont été exécutés intégralement avec leurs tableaux et $p$-values exactes sauvegardés ; le tableau~\ref{tab:annexe_repro} établit la traçabilité directe entre chaque section de l'article, son notebook exécuté et ses fiches d'analyse.
+
+\begin{table}[htbp]
+\centering
+\caption{Table de reproductibilité : correspondance entre sections de l'article, notebooks GitHub et fiches d'analyses}
+\label{tab:annexe_repro}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Section de l'article & Notebook exécuté (\texttt{notebooks/02\_analyses/}) & Fiches associées \\
+\midrule
+Partie I (ajouts descriptifs) & \texttt{04\_Tests\_Descriptifs\_Partie1\_Formats\_...ipynb} & Fiche \texttt{10b} \\
+II.1 (corpus, cycle, double étau) & \texttt{01a}, \texttt{01b}, \texttt{02\_Audit\_...}, \texttt{03\_Cycle\_Marche\_...}, \texttt{05\_Effet\_Tome\_...} & Fiches \texttt{02}, \texttt{03}, \texttt{04}, \texttt{08} \\
+II.2 (rareté, décès, tome, \textit{Thorgal}) & \texttt{05\_Effet\_Tome\_Deces\_Rarete\_...ipynb} \& \texttt{07\_Monographie\_Thorgal\_...ipynb} & Fiches \texttt{01}, \texttt{05}, \texttt{06}, \texttt{07}, \texttt{10} \\
+II.3 (Vision IA \& audit humain) & \texttt{06\_Vision\_Ordinateur\_Planches\_Originales\_et\_Audit\_Humain.ipynb} & Fiche \texttt{09} \\
+II.4 (\textit{Hurdle}, Shapley, ML, résidus) & \texttt{08\_Modele\_Hurdle\_SHAP\_et\_Residus\_Originaux.ipynb} & Fiche \texttt{11} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==================== FIN ANNEXE (POUR \input) ====================
+
+\end{document}

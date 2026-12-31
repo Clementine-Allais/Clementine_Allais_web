@@ -1,10 +1,38 @@
 # La planche de bande dessinée ou unicité reproductible
+**Ventes aux enchères de bande dessinée en France (2000–2026) — Données, code et carnets de calcul**
 
-Clémentine Allais et Aristide Martin, Université Paris Sciences et Lettres, décembre 2026. Version finale.
+*Clémentine Allais & Aristide Martin — Université Paris Sciences et Lettres (PSL), décembre 2026*  
+Site compagnon de l'étude : https://clementine-allais.github.io/Clementine_Allais_web/bd/
 
-[Site](https://clementine-allais.github.io/Clementine_Allais_web/bd/) · [Article](documents/article.pdf) · [Méthode](documents/methode.pdf) · [Entretien du 23 octobre 2026](documents/entretien.txt) · [Citer](citation.bib)
+[Article intégral](documents/article.pdf) · [Annexe](documents/methode.pdf) · [Entretien](documents/entretien.txt) · [Galerie](https://clementine-allais.github.io/Clementine_Allais_web/bd/resultats.html) · [Fiches](rapports/fiches_analyses/README_INDEX_RAPPORTS.md) · [Citation](CITATION.cff)
 
-## Ce que chacun peut vérifier
+---
+
+## 1. Présentation du corpus
+Ce dépôt rassemble les scripts de collecte, l’extrait public et les séries agrégées, le protocole d'analyse d'images par vision par ordinateur (`Qwen2.5-VL-3B-Instruct`), l'audit humain en aveugle et les **9 carnets de calcul** qui documentent les calculs de l’étude. Les figures et les effectifs se rapportent aux versions fournies fin décembre. Les documents de travail antérieurs peuvent employer d’autres échantillons.
+
+* **Périmètre :** `104 564` lots issus de `289` vacations spécialisées organisées par `7` maisons de ventes françaises (`Artcurial`, `Christie's Paris`, `Coutau-Bégarie`, `Daniel Maghen Enchères`, `Millon`, `Tessier & Sarrou`, `Vermot & Associés`), de 2000 à 2026.
+* **Déflation :** dans la base enrichie, les prix marteau (hors frais) et estimations réelles sont exprimés en **euros constants de 2025** selon la série officielle annuelle de l'IPC France de l'INSEE (`base 100 = 2015`, `2025 = 120,95`). L’indice de 2026 est provisoire. Le carnet 03 s’arrête en 2025.
+
+---
+
+## 2. Arborescence & correspondance Notebooks ↔ Article
+
+| Carnet (`notebooks/02_analyses/`) | Contenu analytique | Repères dans les fichiers de travail |
+| :--- | :--- | :--- |
+| `01a_Exploration_Dataset_Master_BD.ipynb` | Audit descriptif global des `104 564` lots et `62` variables | Cadrage corpus, Tableau 1 |
+| `01b_Positionnement_Vermot_Encheres_BD.ipynb` | Étude dédiée Vermot & Associés (vacations non publiées, biais para-BD) | § II.1.1 (taux de vente observé `55 %`) |
+| `02_Audit_Categories_Invendus_et_Normes_Vacations.ipynb` | Reclassification `1 100` originaux, `2 344` invendus recyclés, `173` vacations | § II.1.1, § II.2.2 |
+| `03_Cycle_Marche_IPC_2025_et_Declin_Albums.ipynb` | Chiffre d'affaires réel, indice hédonique (`N = 18 051` / `8 988`), albums EO | **Fig. 7** (`fig_07`) |
+| `04_Tests_Descriptifs_Partie1_Formats_Concentration_Reprises_Piette.ipynb` | 4 formats, Gini `0,956`, 5 séries reprises, Schuiten vs Pratt, 7 maisons | **Fig. 1**, **Fig. 4**, **Fig. bonus** |
+| `05_Effet_Tome_Deces_Rarete_Reventes_et_Souffrance_Gamme.ipynb` | Rang du tome (auteur & auteur × série sur 22 séries), décès (`91`/`129`), fraîcheur, âge, baromètre par gamme | **Fig. 8 / 8b**, **Fig. 9**, **Fig. 15 / 15b** |
+| `06_Vision_Ordinateur_Planches_Originales_et_Audit_Humain.ipynb` | Audit humain en aveugle (`N = 36` propres), 6 critères validés (`N = 7 381`), synergies Couleur × Femme / Glamour | **Fig. 11**, **Fig. 12 / 12b** |
+| `07_Monographie_Thorgal_Continu_et_SupWald.ipynb` | Monographie *Thorgal* (`N = 58`), régression continue 2D, rupture endogène + 2 000 permutations | **Fig. 16**, **Fig. Thorgal T.12** |
+| `08_Modele_Hurdle_SHAP_et_Residus_Originaux.ipynb` | Modèle en deux étapes (sans/avec `maison` & hors Artcurial), décomposition Shapley-Owen `100 %`, prévision `2023–2026`, examen des écarts | **Fig. 13 / 13b**, **Fig. Hurdle** |
+
+---
+
+## 3. Vérifier l’extrait simplifié
 
 Depuis le dossier `bd`, lancer avec Python 3.9 ou ultérieur, sans installer de dépendances supplémentaires.
 
@@ -22,46 +50,56 @@ Les onze champs de [lots.parquet](donnees/lots.parquet) et du CSV (UTF-8, virgul
 
 Les prix sont en euros courants, parfois frais compris. Pour Vermot, le montant retenu est hors frais. Pour Coutau-Bégarie, la convention de frais a été rectifiée d’après le § 4.2 de l’annexe. Les estimations brutes conservent les valeurs conventionnelles très basses. Ne pas traiter les montants publiés comme des prix au marteau comparables en euros de 2025.
 
-Chaque ligne de vacations.csv décrit une vacation. lots compte les entrées, avec_prix les montants positifs. perimetre vaut retenue pour le calcul des taux, archives_tronquees pour Artcurial, aucun_prix_publie pour les ventes sans prix, adjudications_seules pour les quatre vacations complètes en apparence de Vermot. Ces règles reconstituent les totaux de l’article. Elles concernent cette collecte et ne s’appliquent pas mécaniquement à d’autres ventes. Les identifiants 97195 et 101276 datent de 2019, 105742 et 109452 de 2020. Deux vacations de Tessier & Sarrou (848 et 99664) ajoutent 95 lots sans prix aux 14 de Vermot et 2 de Coutau-Bégarie mentionnées dans le texte de l’annexe. L’identité de la sélection au niveau des lots reste à contrôler sur la base de travail.
+Le périmètre des vacations a été comparé au filtre de la base enrichie. Les 73 666 lots sélectionnés coïncident. [Les catégories](donnees/natures.csv) reprennent le tableau 1.
 
-[natures.csv](donnees/natures.csv) reprend les dix lignes du tableau 1 de l’article. part_pct est la part en pourcentage arrondie à une décimale. Le détail du classement après audit est absent de la diffusion. [ipc-carnet-03.csv](donnees/ipc-carnet-03.csv) transcrit les valeurs utilisées par le carnet 03 et le rapport IPC 2025 / IPC annuel. Ce sont les paramètres de calcul du carnet, sans nouvelle validation de la série. La référence exacte de la série Insee reste à documenter.
+[Indices hédoniques](donnees/indices-hedoniques.csv) — Les colonnes idx, ci_low et ci_high donnent l’indice et ses bornes à 95 % pour les originaux et les albums en édition originale, base 100 en 2008 (carnet 03).
 
-Pour reconstruire l’extrait avec l’archive source (non distribuée), installer pandas et pyarrow puis lancer dans un autre dossier de sortie.
+[Marché par segment](donnees/marche-par-segment.csv) — Les prix sont exprimés hors frais en euros 2025. Pour le taux de vente, diviser vendus_eligibles_taux par lots_eligibles_taux. Il n’y a pas de vacation dans le corpus en 2004. La couverture de 2026 s’arrête au 28 septembre. [Coefficients de déflation](donnees/ipc-carnet-03.csv) — Série inscrite dans le [script de recalage](scripts/01_preparation/recaler_ipc_insee_officiel.py).
 
-```sh
-python code/extraire.py Projet_BD_Benavent-20261014T125928Z-1-001.zip nouvelle_extraction
-```
+## Entrées des analyses
 
-## Carnets d’analyse
+Les sept fichiers de travail ci-dessous ne font pas partie du téléchargement public. L’extrait à onze champs permet les contrôles ci-dessus. Il ne suffit pas pour réestimer les modèles. Les sorties des neuf carnets sont consultables sur le site.
 
-Les carnets sont consultables sur le [site](https://clementine-allais.github.io/Clementine_Allais_web/bd/#notebooks). Les noms de fichiers ont été abrégés, les métadonnées de session et les chemins locaux personnels dans les sorties ont été retirés. Les cellules de calcul ont été conservées. Les sorties proviennent des auteurs. Le carnet Vermot n’a pas de sorties enregistrées. Les études préparatoires peuvent porter sur une version antérieure du corpus. Pour les résultats retenus, se reporter au [tableau de correspondance](https://clementine-allais.github.io/Clementine_Allais_web/bd/#correspondance).
+- Base enrichie — `data/03_processed/bd_master_standardise.parquet`. 104 564 lots et 62 variables, dont les catégories, les dimensions et les prix en euros de 2025.
+- Base avant audit — `data/04_archives_backups/bd_master_standardise_backup_avant_audit_repro.parquet`. État antérieur au reclassement des reproductions. À utiliser avec le carnet 02.
+- Annotations visuelles — `data/03_processed/planches_vision_features.parquet`. 15 044 enregistrements, y compris les images écartées lors des contrôles.
+- Validation humaine — `data/03_processed/validation_humaine_gold_standard.csv`. 50 planches annotées, dont 36 retenues pour la comparaison.
+- Reventes de planches — `data/03_processed/ventes_repetees_planches.csv`. 186 rapprochements possibles.
+- Reventes de couvertures — `data/03_processed/ventes_repetees_couvertures.csv`. 97 rapprochements possibles.
+- Référentiel Bédéthèque — `data/05_references_externes/auteurs_bedetheque_complet.parquet`. 53 346 fiches d’auteurs. Le texte des biographies a été retiré.
 
-Les modèles n’ont pas été réestimés pour cette édition. Ils exigent des fichiers supplémentaires absents du dépôt. Le CSV public et le Parquet public ne remplacent pas la base enrichie. Les dépendances de [requirements.txt](requirements.txt) sont déduites des imports. Les numéros de versions d’origine ne sont pas tous disponibles. Les métadonnées déclarent Python 3.13 pour 02 et 03 et 3.14 pour 04 à 08. Les carnets 07 et 08 spécifient une graine de 42 pour les tirages ou modèles concernés.
+Les neuf carnets ont été testés localement sur une copie des données de travail sans les coordonnées détectées ni les textes biographiques, avec Python 3.12. Les sorties enregistrées sont celles des auteurs. Le fichier requirements.txt reprend les versions communiquées par les auteurs et ajoute Jinja2 pour les tableaux du carnet 01a. Les versions utilisées pour la vérification locale peuvent différer.
 
-Une fois les entrées réunies, depuis le dossier bd, installer les dépendances dans un environnement isolé puis lancer Jupyter.
+## Relancer les analyses à partir de la base enrichie
 
-```sh
-python -m pip install -r requirements.txt
+Depuis le dossier `bd`, dans un environnement Python dédié, ouvrir JupyterLab puis exécuter les cellules de chaque carnet depuis son propre répertoire.
+
+```bash
+python -m pip install -r requirements.txt jupyterlab
 python -m jupyter lab
 ```
 
-Ouvrir chaque fichier depuis `notebooks/analyses/`, redémarrer le noyau et exécuter les cellules dans leur ordre. Les chemins relatifs supposent que le répertoire courant est celui du notebook. Les carnets 02 à 08 lisent tous `data/03_processed/bd_master_standardise.parquet`, depuis la racine bd. Les données additionnelles du tableau se placent dans `data/03_processed/`, sauf indication contraire.
+1. **Données traitées :** placées dans `data/03_processed/` (`bd_master_standardise.parquet`, `planches_vision_features.parquet`, `validation_humaine_gold_standard.csv`, `ventes_repetees_*.csv`).
+2. **Exécution des carnets :** exécuter les carnets dans l'ordre `01a → 08` depuis `notebooks/02_analyses/` (tous les chemins sont relatifs). Chaque carnet `03–08` exporte automatiquement ses figures harmonisées (PNG 300 DPI + PDF vectoriel) dans `figures/rapport_preprint/`.
+3. **Régénération groupée des 17 figures du manuscrit :**
+   ```bash
+   python scripts/03_figures_rapport/generer_figures_rapport_harmonisees.py
+   ```
 
-| Carnet | Fichiers supplémentaires ou particularités |
-| --- | --- |
-| 02 | Placer `bd_master_standardise_backup_avant_audit_repro.parquet` à côté du carnet. Sans cette copie, le code reprend la base courante pour les deux périodes et la comparaison avant/après est ininterprétable. |
-| 03 | Indice des prix inscrit dans le code. L’année 2026 est exclue des courbes annuelles. |
-| 04 | `planches_vision_features.parquet` |
-| 05 | `ventes_repetees_couvertures.csv` et `ventes_repetees_planches.csv` |
-| 06 | `planches_vision_features.parquet` et `validation_humaine_gold_standard.csv` |
-| 07 | La base enrichie suffit. |
-| 08 | `planches_vision_features.parquet` |
-| exploration et vermot | En local, placer la base enrichie à côté des carnets. Pour exploration, `auteurs_bedetheque_complet.parquet` peut aussi être lu à cet emplacement. |
+---
 
-Les scripts historiques de collecte, de normalisation, de rapprochement avec Bédéthèque, de repérage des tomes et d’analyse d’images sont décrits à la page 7 de l’annexe. Ils ne sont pas inclus dans cette édition. Les deux programmes Python du répertoire code concernent la préparation et le contrôle de l’extrait public.
+## Ressources complémentaires
 
-## Citation et diffusion
+- [21 notebooks et 15 scripts Python](notebooks/code-bd.zip), avec le lanceur Windows. Cette archive ne contient pas les données. Les liens courts historiques des neuf carnets restent valables.
+- [Collecte et transcription](notebooks/01_collecte/), [paramètres de Qwen](notebooks/01_collecte/PROMPT_ET_CONFIG_VISION_QWEN.md), [préparation](scripts/01_preparation/) et [annotation](scripts/02_annotation/). Les chemins Google Drive, les fichiers de collecte et la source audio dépendent de l’environnement local. Pour relancer une annotation, travailler sur une copie de la validation humaine.
+- [Scripts d’analyse historiques](scripts/analysis_legacy/). Leurs chemins et leurs spécifications renvoient à des étapes antérieures. Pour les résultats actualisés, utiliser les neuf carnets et le générateur harmonisé.
+- [17 figures PDF](figures/figures-pdf.zip) et [sources LaTeX avec les huit images PNG nécessaires](documents/sources-tex.zip). Pour compiler avec pdfLaTeX, conserver cette arborescence et se placer dans `rapports/livrables_partage/`.
+- [Partie II, document de travail](documents/partie-ii.pdf). Les notes, la feuille de route et l’audit documentent des versions intermédiaires. Les six illustrations manquantes des fiches 01, 02, 03, 06, 07 et 10 ont été produites à partir des scripts correspondants.
+- Pour afficher le site localement depuis `bd`, lancer `python -m http.server 8000` puis ouvrir http://localhost:8000/.
 
-Citer les auteurs, décembre 2026 et l’identifiant du commit consulté. L’article reproduit l’affiche de Hugo Pratt et trois planches de Grzegorz Rosiński avec leurs crédits et des liens vers leurs sources. Le fac-similé de Töpffer reproduit en accueil est celui de la [BnF](https://gallica.bnf.fr/ark:/12148/btv1b8529023n/f20.item), domaine public. Les crédits des autres illustrations figurent dans l’article. Les polices DM Sans et Lora sont accompagnées de leurs licences OFL. Aucune licence générale n’est attribuée aux autres fichiers.
+## 4. Licences & cadre d'utilisation
+* **Code et notebooks :** licence MIT.
+* **Texte, tableaux et figures originales :** licence Creative Commons Attribution 4.0 International (`CC-BY 4.0`).
+* **Données de catalogues :** issues de catalogues publics de maisons de ventes aux enchères, collectées exclusivement à des fins de recherche académique non commerciale. Les reproductions photographiques de planches protégées sont exclues des versions en libre accès.
 
-Le site est statique. Pour l’afficher en local avec les carnets, exécuter `python -m http.server 8000` depuis bd et ouvrir http://localhost:8000/ .
+Les œuvres de tiers restent soumises à leurs conditions propres. Les crédits figurent dans l’article. Les polices DM Sans et Lora conservent leurs licences OFL.

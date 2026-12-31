@@ -7,19 +7,25 @@
  const row=JSON.parse($('index').textContent).find(r=>r[0]===id);
  const root=$('lecture');
  if(!row){root.textContent="Carnet introuvable. Utilisez la liste des carnets pour choisir un numéro.";return}
- const [key,title,description,section,files]=row;
+ const [key,title,description,section,files,file,number]=row;
  document.title=title+' · Projet BD';
- $('numero').textContent=(key.length===2?'Carnet '+key:'Étude préparatoire')+' · '+section;
+ $('numero').textContent=('Carnet '+number)+' · '+section;
  $('titre').textContent=title;
  $('objet').textContent=description;
- const file='notebooks/analyses/'+key+'.ipynb';
- const a=newNode('a','Télécharger le notebook','btn');a.href=file;a.download=key+'.ipynb';
+ 
+ const a=newNode('a','Télécharger le notebook','btn');a.href=file;a.download=file.split('/').pop();
  const b=newNode('button','Afficher tout le code','btn light');
  const c=newNode('a','Ouvrir sur GitHub');c.href='https://github.com/Clementine-Allais/Clementine_Allais_web/blob/main/bd/'+file;
  $('outils').append(a,b,c);
  let expanded=false;
  b.onclick=()=>{expanded=!expanded;root.querySelectorAll('details').forEach(d=>d.open=expanded);b.textContent=expanded?'Replier tout le code':'Afficher tout le code'};
- function prose(src,container){
+ function formule(source){
+  return source.replace(/\$\$[^$]+\$\$/g,'Prix en euros de 2025 = prix nominal × IPC de 2025 / IPC de l’année de vente')
+    .replace(/\$([^$]+)\$/g,(_,s)=>s.replaceAll('\\text{Prix}','prix').replaceAll('\\text{Surface}','surface')
+    .replaceAll('\\ln','ln').replaceAll('\\bar{E}','Ē').replaceAll('\\alpha','α').replaceAll('\\beta','β').replaceAll('\\chi','χ')
+    .replaceAll('^2','²').replaceAll('{,}',',').replaceAll('\\,',' ').replaceAll('\\%','%'));
+ }
+ function prose(src,container){src=formule(src);
   for(const line of src.split('\n')){
    if(!line.trim()||line.trim()==='---'||line.startsWith('# '))continue;
    const node=newNode(line.startsWith('## ')?'h2':line.startsWith('### ')?'h3':'p');
@@ -49,7 +55,7 @@
   const data=await result.json();
   const part=document.createDocumentFragment();
   const info=newNode('div',null,'note');
-  info.append(newNode('strong','Fichiers requis pour réexécuter ce carnet. '),files+'. La base enrichie est distincte de l’extrait public. ');
+  info.append(newNode('strong','Fichiers requis pour réexécuter ce carnet. '),files+'. ');
   const guide=newNode('a','Consulter le guide');guide.href='./#reproduire';info.append(guide);
   part.append(info);
   let num=0;

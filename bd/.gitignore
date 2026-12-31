@@ -1,0 +1,19 @@
+# Données lourdes, backups et caches locaux (non versionnés sur GitHub)
+data/01_raw/*.csv
+data/02_external/bedetheque/*.jsonl
+data/02_external/bedetheque/*.parquet
+data/02_external/bedetheque/*.csv
+data/02_external/bedetheque/*.pid
+data/02_external/bedetheque/live_status.json
+data/03_processed/*.csv
+data/03_processed/*.parquet
+data/04_archives_backups/
+.cache_images_50/
+
+# Environnement Python / Jupyter / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+archive_dev/

@@ -42,7 +42,7 @@ Depuis le dossier `bd`, lancer avec Python 3.9 ou ultérieur, sans installer de 
 python code/verifier.py
 ```
 
-Le script lit directement [lots-csv.zip](donnees/lots-csv.zip). Il contrôle les clés, la couverture de 104 564 lots, les 289 vacations de sept maisons, les 73 858 prix publiés, le périmètre des 73 666 lots utilisés pour les taux, les 11 331 ventes sur 20 606 lots de Vermot et les cinq résultats de l’étude de Thorgal (tableau 3 et figure 17). Il crée ou remplace `vacations.csv` dans le dossier courant. Comparer à [la version de référence](donnees/vacations.csv) et à [la sortie attendue](code/attendu.txt).
+Le script lit directement [lots-csv.zip](donnees/lots-csv.zip). Il contrôle les clés, la couverture de 104 564 lots, les 289 vacations de sept maisons, les 73 858 prix publiés, le périmètre des 73 666 lots utilisés pour les taux, les 11 331 ventes sur 20 606 lots de Vermot et les cinq résultats de l’étude de Thorgal (tableau 4 et figure 17). Il crée ou remplace `vacations.csv` dans le dossier courant. Comparer à [la version de référence](donnees/vacations.csv) et à [la sortie attendue](code/attendu.txt).
 
 Pour contrôler les téléchargements depuis `bd` sur un système équipé de sha256sum, exécuter `sha256sum -c SHA256SUMS.txt`. Sous PowerShell, comparer le résultat de `Get-FileHash .\donnees\lots-csv.zip -Algorithm SHA256` au manifeste.
 

@@ -58,9 +58,9 @@ def calculer():
     print(f'Lots retenus pour les taux de vente : {eligibles}. Vermot : {v}/{n} = {v/n:.1%}')
     mag=[details['Daniel Maghen Enchères','100102',i] for i in ('165','166','167')]
     chrp=[details['Christie’s Paris','14156',i] for i in ('8','4')]
-    verifier([p for p,f in mag]==[13160,None,12502] and all(f=='1' for p,f in mag if p),'Tableau 3')
+    verifier([p for p,f in mag]==[13160,None,12502] and all(f=='1' for p,f in mag if p),'Tableau 4')
     verifier(chrp==[(20000,'1'),(47500,'1')],'Figure 17')
-    print('Tableau 3, lots 165 et 167, écart en euros :',mag[0][0]-mag[2][0])
+    print('Tableau 4, lots 165 et 167, écart en euros :',mag[0][0]-mag[2][0])
     print('Figure 17, planches 30 et 31, prix avec frais :',chrp[0][0],chrp[1][0])
     return lignes
 

@@ -4,9 +4,11 @@
 *Clémentine Allais & Aristide Martin — Université Paris Sciences et Lettres (PSL), décembre 2026*  
 Site compagnon de l'étude : https://clementine-allais.github.io/Clementine_Allais_web/bd/
 
-[Article intégral](documents/article.pdf) · [Annexe](documents/methode.pdf) · [Entretien](documents/entretien.txt) · [Galerie](https://clementine-allais.github.io/Clementine_Allais_web/bd/resultats.html) · [Fiches](rapports/fiches_analyses/README_INDEX_RAPPORTS.md) · [Citation](CITATION.cff)
+[Article intégral](documents/article.pdf) · [Annexe](documents/methode.pdf) · [Entretien](documents/entretien.txt) · [Galerie](https://clementine-allais.github.io/Clementine_Allais_web/bd/resultats.html) · [Au-delà de l’article](https://clementine-allais.github.io/Clementine_Allais_web/bd/complements.html) · [Fiches](rapports/fiches_analyses/README_INDEX_RAPPORTS.md) · [Citation](CITATION.cff)
 
 ---
+
+Les [données des cinq graphiques complémentaires](donnees/complements.csv) reprennent les résultats des carnets 01a (cellules 7 et 8), 01b (6), 03 (6) et 05 (8). La première figure distingue les lots selon que les deux bornes de l’estimation sont identiques ou distinctes. Les cellules sont numérotées comme dans le lecteur en ligne, en comptant uniquement les cellules de code à partir de 1. Les taux des trois premières figures s’obtiennent en divisant les effectifs de chaque modalité par le total du groupe.
 
 ## 1. Présentation du corpus
 Ce dépôt rassemble les scripts de collecte, l’extrait public et les séries agrégées, le protocole d'analyse d'images par vision par ordinateur (`Qwen2.5-VL-3B-Instruct`), l'audit humain en aveugle et les **9 carnets de calcul** qui documentent les calculs de l’étude. Les figures et les effectifs se rapportent aux versions fournies fin décembre. Les documents de travail antérieurs peuvent employer d’autres échantillons.

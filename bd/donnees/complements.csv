@@ -1,0 +1,80 @@
+graphique,groupe,mesure,unite,effectif_groupe,valeur
+01,Ensemble,Sous l’estimation,lots,71059,25661
+01,Ensemble,Dans les bornes,lots,71059,20387
+01,Ensemble,Au-dessus de l’estimation,lots,71059,25011
+01,Fourchette,Sous l’estimation,lots,52339,16604
+01,Fourchette,Dans les bornes,lots,52339,18255
+01,Fourchette,Au-dessus de l’estimation,lots,52339,17480
+01,Montant unique,Sous l’estimation,lots,18720,9057
+01,Montant unique,Dans les bornes,lots,18720,2132
+01,Montant unique,Au-dessus de l’estimation,lots,18720,7531
+02,Tessier & Sarrou,Estimations à un montant,lots,34488,22261
+02,Coutau-Bégarie,Estimations à un montant,lots,13332,1375
+02,Vermot & Associés,Estimations à un montant,lots,30484,4
+02,Christie’s Paris,Estimations à un montant,lots,1638,0
+02,Artcurial,Estimations à un montant,lots,20421,0
+02,Millon,Estimations à un montant,lots,2371,0
+02,Daniel Maghen Enchères,Estimations à un montant,lots,1830,0
+03,Objets en trois dimensions,Adjudications,lots,1004,676
+03,Lots groupés,Adjudications,lots,487,304
+03,Albums,Adjudications,lots,7399,4476
+03,Estampes et sérigraphies,Adjudications,lots,2002,1148
+03,Autres ou indéterminés,Adjudications,lots,3337,1725
+03,Périodiques et revues,Adjudications,lots,358,178
+03,Couvertures originales,Adjudications,lots,361,175
+03,Planches originales,Adjudications,lots,2488,1177
+03,Dessins et illustrations,Adjudications,lots,3086,1422
+04,2005,Médiane en euros courants,EUR,436,210.0
+04,2005,Médiane en euros de 2025,EUR 2025,436,288.96
+04,2006,Médiane en euros courants,EUR,713,180.0
+04,2006,Médiane en euros de 2025,EUR 2025,713,243.71
+04,2007,Médiane en euros courants,EUR,393,250.0
+04,2007,Médiane en euros de 2025,EUR 2025,393,333.53
+04,2008,Médiane en euros courants,EUR,1092,280.0
+04,2008,Médiane en euros de 2025,EUR 2025,1092,363.33
+04,2009,Médiane en euros courants,EUR,1063,180.0
+04,2009,Médiane en euros de 2025,EUR 2025,1063,233.37
+04,2010,Médiane en euros courants,EUR,366,220.0
+04,2010,Médiane en euros de 2025,EUR 2025,366,280.95
+04,2011,Médiane en euros courants,EUR,1087,230.0
+04,2011,Médiane en euros de 2025,EUR 2025,1087,287.65
+04,2012,Médiane en euros courants,EUR,755,150.0
+04,2012,Médiane en euros de 2025,EUR 2025,755,184.0
+04,2013,Médiane en euros courants,EUR,776,180.0
+04,2013,Médiane en euros de 2025,EUR 2025,776,218.89
+04,2014,Médiane en euros courants,EUR,644,140.0
+04,2014,Médiane en euros de 2025,EUR 2025,644,169.4
+04,2015,Médiane en euros courants,EUR,471,160.0
+04,2015,Médiane en euros de 2025,EUR 2025,471,193.52
+04,2016,Médiane en euros courants,EUR,479,150.0
+04,2016,Médiane en euros de 2025,EUR 2025,479,181.1
+04,2017,Médiane en euros courants,EUR,294,189.0
+04,2017,Médiane en euros de 2025,EUR 2025,294,225.845
+04,2018,Médiane en euros courants,EUR,242,191.0
+04,2018,Médiane en euros de 2025,EUR 2025,242,224.09
+04,2019,Médiane en euros courants,EUR,184,82.5
+04,2019,Médiane en euros de 2025,EUR 2025,184,95.735
+04,2020,Médiane en euros courants,EUR,326,200.0
+04,2020,Médiane en euros de 2025,EUR 2025,326,230.97
+04,2021,Médiane en euros courants,EUR,390,160.0
+04,2021,Médiane en euros de 2025,EUR 2025,390,181.79
+04,2022,Médiane en euros courants,EUR,614,150.0
+04,2022,Médiane en euros de 2025,EUR 2025,614,161.97
+04,2023,Médiane en euros courants,EUR,417,250.0
+04,2023,Médiane en euros de 2025,EUR 2025,417,257.41
+04,2024,Médiane en euros courants,EUR,482,154.0
+04,2024,Médiane en euros de 2025,EUR 2025,482,155.45
+04,2025,Médiane en euros courants,EUR,369,230.0
+04,2025,Médiane en euros de 2025,EUR 2025,369,230.0
+05,0 à 1 an,Écart médian en euros courants,%,70,-9.33333
+05,0 à 1 an,Écart médian en euros de 2025,%,70,-11.35722
+05,0 à 1 an,Baisses du prix réel,paires,70,45
+05,2 à 3 ans,Écart médian en euros courants,%,82,-2.77778
+05,2 à 3 ans,Écart médian en euros de 2025,%,82,-7.0287
+05,2 à 3 ans,Baisses du prix réel,paires,82,44
+05,4 à 6 ans,Écart médian en euros courants,%,63,-20.0
+05,4 à 6 ans,Écart médian en euros de 2025,%,63,-25.02715
+05,4 à 6 ans,Baisses du prix réel,paires,63,38
+05,7 ans et plus,Écart médian en euros courants,%,68,11.55556
+05,7 ans et plus,Écart médian en euros de 2025,%,68,-4.95561
+05,7 ans et plus,Baisses du prix réel,paires,68,38

@@ -80,7 +80,7 @@ aside{position:sticky;top:calc(var(--header) + 25px)}aside a{display:block;margi
 @media(max-width:465px){.hero .btn{font-size:.88rem;gap:7px;padding:10px 12px}.hero .btn span{display:none}.eyebrow,.label{font-size:.75rem}.by{font-size:.95rem}.subtitle{font-size:6.25vw}.hero h1{font-size:10.45vw}.bar,.bar b{font-size:.84rem}.bar{gap:6px}.seg button{padding:6px 12px}td,th{padding:.6rem;font-size:.9rem}.note,details{padding:1rem}.files>div{gap:.65rem}.cover .actions{gap:8px}.btn{min-height:45px}h2{font-size:1.9rem}.brand{font-size:1.45rem}}
 @media print{header,footer,.actions,aside,.copie,.back,dialog,.skip,.search{display:none!important}.readgrid,.hero,.grille{display:block}body{font-size:11pt;background:white;color:black}.wrap{width:100%;padding:0}.transcript h2,h2,h3{break-after:avoid}.transcript p{font-size:11pt;line-height:1.45}.scroll,pre{overflow:visible;white-space:pre-wrap}a{color:black}figure{max-width:60%;margin:1rem auto}}
 
-nav{gap:clamp(.95rem,2.1vw,2rem)}
+nav{gap:clamp(.92rem,1.66vw,1.65rem)}
 .liens,.raccourcis,.pas,.commande{display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap}
 .liens{font-size:.95rem;flex-shrink:0}.liens a,.files .liens a{min-width:auto;white-space:nowrap}
 .raccourcis{margin:1.8rem 0 2.5rem;gap:.7rem 2rem}.raccourcis a{font-weight:bold}
@@ -101,6 +101,11 @@ details .files{margin-top:1.1rem}details .files>div{padding:.85rem 0}.files>div>
 code,.note,.files,.inside h1,#lecture p,#lecture h2,#lecture h3{overflow-wrap:anywhere}
 .cmd code{white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:1060px){nav{gap:1rem;font-size:.9rem}.commande select{width:min(27rem,100%)}.vue{grid-template-columns:35% minmax(0,1fr)}}
-@media(max-width:930px){#toggle{display:grid;place-items:center;width:44px;height:44px}#toggle svg{width:26px;height:26px}nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:14px 5% 22px;box-shadow:0 10px 20px #0001;font-size:1rem}nav.open{display:grid;gap:3px;justify-items:start}nav .git{border:0;padding:14px 0 0}}
+@media(max-width:1080px){#toggle{display:grid;place-items:center;width:44px;height:44px}#toggle svg{width:26px;height:26px}nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:14px 5% 22px;box-shadow:0 10px 20px #0001;font-size:1rem}nav.open{display:grid;gap:3px;justify-items:start}nav .git{border:0;padding:14px 0 0}}
 @media(max-width:820px){.vue,.apercu-accueil{grid-template-columns:100%;gap:1.6rem}.commande{display:grid;grid-template-columns:1fr auto;gap:.8rem}.commande select{grid-column:1/-1;width:100%;grid-row:2}.pas{gap:.25rem}.raccourcis{gap:.65rem 1.25rem}.lignes>div{grid-template-columns:2rem 1fr;gap:.55rem 1rem}.lignes .liens{grid-column:2}.files>div:has(.liens){align-items:flex-start;flex-direction:column;gap:.7rem}.vue{margin-top:1.6rem}.apercu{padding:.35rem}.liens{gap:.65rem 1rem;flex-shrink:1}.commande label{font-size:.95rem}.intro{overflow-wrap:anywhere}}
 @media(max-width:460px){.inside h1{font-size:2.15rem}.commande{grid-template-columns:minmax(0,1fr) auto}.pas span{min-width:3rem}.galerie{padding-top:1rem}.raccourcis a{font-size:.95rem}.liens{font-size:.9rem}.files>div{gap:.55rem}.num{min-width:0;font-size:1.2rem}.apercu-accueil .btn{width:100%}.cmd{padding:.7rem}.nbctrl{gap:.95rem}}
+
+.apercu-accueil .extra-link{font-size:.98rem;margin:1.15rem 0 0;max-width:28rem}
+.extra-link a{font-weight:bold}
+@media(min-width:1081px) and (max-width:1180px){nav{font-size:.91rem;gap:.94rem}.git{padding-left:1rem}}
+@media(max-width:1080px){nav.open{max-height:calc(100dvh - var(--header));overflow:auto}}

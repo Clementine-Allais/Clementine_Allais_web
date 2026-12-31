@@ -56,7 +56,9 @@
   const part=document.createDocumentFragment();
   const info=newNode('div',null,'note');
   info.append(newNode('strong','Fichiers requis pour réexécuter ce carnet. '),files+'. ');
-  const guide=newNode('a','Consulter le guide');guide.href='./#reproduire';info.append(guide);
+  const guide=newNode('a','Données et carnets adaptés');guide.href='./#base';
+  const edition=newNode('a','Télécharger ce carnet adapté');edition.href='diffusion/'+file;edition.download=file.split('/').pop();
+  info.append('Les sorties ci-dessous proviennent des carnets de recherche. Pour utiliser les données publiques, choisissez la version adaptée. ',guide,' · ',edition);
   part.append(info);
   let num=0;
   data.cells.forEach(cell=>{

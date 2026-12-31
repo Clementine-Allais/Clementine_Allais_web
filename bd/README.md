@@ -11,7 +11,7 @@ Site compagnon de l'étude : https://clementine-allais.github.io/Clementine_Alla
 Les [données des cinq graphiques complémentaires](donnees/complements.csv) reprennent les résultats des carnets 01a (cellules 7 et 8), 01b (6), 03 (6) et 05 (8). La première figure distingue les lots selon que les deux bornes de l’estimation sont identiques ou distinctes. Les cellules sont numérotées comme dans le lecteur en ligne, en comptant uniquement les cellules de code à partir de 1. Les taux des trois premières figures s’obtiennent en divisant les effectifs de chaque modalité par le total du groupe.
 
 ## 1. Présentation du corpus
-Ce dépôt rassemble les scripts de collecte, l’extrait public et les séries agrégées, le protocole d'analyse d'images par vision par ordinateur (`Qwen2.5-VL-3B-Instruct`), l'audit humain en aveugle et les **9 carnets de calcul** qui documentent les calculs de l’étude. Les figures et les effectifs se rapportent aux versions fournies fin décembre. Les documents de travail antérieurs peuvent employer d’autres échantillons.
+Ce dépôt rassemble les scripts de collecte, les [sept fichiers détaillés et les carnets adaptés](diffusion/README.md), l’extrait simplifié et les séries agrégées, le protocole d'analyse d'images par vision par ordinateur (`Qwen2.5-VL-3B-Instruct`), l'audit humain en aveugle et les **9 carnets de calcul** qui documentent les calculs de l’étude. Les figures et les effectifs se rapportent aux versions fournies fin décembre. Les documents de travail antérieurs peuvent employer d’autres échantillons.
 
 * **Périmètre :** `104 564` lots issus de `289` vacations spécialisées organisées par `7` maisons de ventes françaises (`Artcurial`, `Christie's Paris`, `Coutau-Bégarie`, `Daniel Maghen Enchères`, `Millon`, `Tessier & Sarrou`, `Vermot & Associés`), de 2000 à 2026.
 * **Déflation :** dans la base enrichie, les prix marteau (hors frais) et estimations réelles sont exprimés en **euros constants de 2025** selon la série officielle annuelle de l'IPC France de l'INSEE (`base 100 = 2015`, `2025 = 120,95`). L’indice de 2026 est provisoire. Le carnet 03 s’arrête en 2025.
@@ -60,33 +60,20 @@ Le périmètre des vacations a été comparé au filtre de la base enrichie. Les
 
 ## Entrées des analyses
 
-Les sept fichiers de travail ci-dessous ne font pas partie du téléchargement public. L’extrait à onze champs permet les contrôles ci-dessus. Il ne suffit pas pour réestimer les modèles. Les sorties des neuf carnets sont consultables sur le site.
+[Télécharger les sept fichiers et les neuf carnets adaptés](BD-donnees-et-carnets.zip) · [Guide de diffusion](diffusion/README.md)
 
-- Base enrichie — `data/03_processed/bd_master_standardise.parquet`. 104 564 lots et 62 variables, dont les catégories, les dimensions et les prix en euros de 2025.
-- Base avant audit — `data/04_archives_backups/bd_master_standardise_backup_avant_audit_repro.parquet`. État antérieur au reclassement des reproductions. À utiliser avec le carnet 02.
-- Annotations visuelles — `data/03_processed/planches_vision_features.parquet`. 15 044 enregistrements, y compris les images écartées lors des contrôles.
-- Validation humaine — `data/03_processed/validation_humaine_gold_standard.csv`. 50 planches annotées, dont 36 retenues pour la comparaison.
-- Reventes de planches — `data/03_processed/ventes_repetees_planches.csv`. 186 rapprochements possibles.
-- Reventes de couvertures — `data/03_processed/ventes_repetees_couvertures.csv`. 97 rapprochements possibles.
-- Référentiel Bédéthèque — `data/05_references_externes/auteurs_bedetheque_complet.parquet`. 53 346 fiches d’auteurs. Le texte des biographies a été retiré.
-
-Les neuf carnets ont été testés localement sur une copie des données de travail sans les coordonnées détectées ni les textes biographiques, avec Python 3.12. Les sorties enregistrées sont celles des auteurs. Le fichier requirements.txt reprend les versions communiquées par les auteurs et ajoute Jinja2 pour les tableaux du carnet 01a. Les versions utilisées pour la vérification locale peuvent différer.
+Les sept fichiers de cette édition sont pseudonymisés. Les noms, coordonnées, liens, dates de vie, biographies et notices ont été retirés. Les 75 variables de la base de diffusion incluent des indicateurs calculés sur les textes avant leur suppression. Certains lots peuvent rester reconnaissables par recoupement. Le guide précise les jointures et les limites de cette diffusion.
 
 ## Relancer les analyses à partir de la base enrichie
 
-Depuis le dossier `bd`, dans un environnement Python dédié, ouvrir JupyterLab puis exécuter les cellules de chaque carnet depuis son propre répertoire.
+Depuis le dossier `diffusion`, dans un environnement Python dédié, installer les dépendances puis ouvrir les neuf carnets du dossier `notebooks/02_analyses/` dans JupyterLab.
 
 ```bash
 python -m pip install -r requirements.txt jupyterlab
 python -m jupyter lab
 ```
 
-1. **Données traitées :** placées dans `data/03_processed/` (`bd_master_standardise.parquet`, `planches_vision_features.parquet`, `validation_humaine_gold_standard.csv`, `ventes_repetees_*.csv`).
-2. **Exécution des carnets :** exécuter les carnets dans l'ordre `01a → 08` depuis `notebooks/02_analyses/` (tous les chemins sont relatifs). Chaque carnet `03–08` exporte automatiquement ses figures harmonisées (PNG 300 DPI + PDF vectoriel) dans `figures/rapport_preprint/`.
-3. **Régénération groupée des 17 figures du manuscrit :**
-   ```bash
-   python scripts/03_figures_rapport/generer_figures_rapport_harmonisees.py
-   ```
+L’archive de recherche conserve le code de collecte, les carnets avec sorties et les scripts de mise en forme des figures. Les programmes qui lisent des notices ou des champs nominatifs dépendent de la base de travail initiale. Les carnets de diffusion utilisent des indicateurs précalculés et excluent le calcul sur l’âge exact et les recherches par nom. Le guide documente les variations dues au mélange des lignes.
 
 ---
 

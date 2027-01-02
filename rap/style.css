@@ -144,3 +144,15 @@ code,.note,.files,.inside h1,#lecture p,#lecture h2,#lecture h3{overflow-wrap:an
 @media(max-width:560px){.bars button:nth-child(5) span,.bars button:nth-child(30) span{display:none}.bars b{width:72%}.bars button[aria-pressed=true] b{outline-width:1px}.row{font-size:.84rem;grid-template-columns:32% 1fr 3.9rem}.row>small{font-size:.75rem}.seg{gap:2px}.chart .seg button{font-size:.81rem;padding:6px 7px}.hero .btn{font-size:.84rem;gap:6px}.hero .actions{gap:8px}.hero .tex{font-size:.9rem}.hero .btn span{display:none}}
 @media(max-width:390px){.hero .btn{padding:9px 8px;font-size:.8rem}.row{font-size:.78rem}.row>small{font-size:.7rem}.chart .seg button{padding:6px 5px;font-size:.75rem}}
 
+
+/* Accès à la carte et repères des comparaisons */
+.map span{position:static;display:block;width:fit-content;margin:.35rem auto .9rem;background:var(--red);font-size:clamp(.94rem,1.3vw,1.1rem);color:white;line-height:1.35;padding:12px 19px;border:0;border-radius:5px;text-align:center}
+.map:hover span,.map:focus-visible span{background:#742c19}
+.hero figcaption{text-align:center;max-width:38em;margin-inline:auto}
+.rep{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.bar>span{display:flex;gap:.45em;align-items:baseline}
+.row>span small{display:block}
+.bloc.grille>div{min-width:0}
+.result-links{display:flex;flex-wrap:wrap;gap:.4rem 1.15rem;font-size:.96rem}
+.reading{max-width:42em}
+@media(max-width:480px){.bar{grid-template-columns:45% 1fr 2.45rem}.bar>span{gap:.32rem}.row>span>.rep{display:block}.map span{padding:10px 14px}}
